@@ -1,0 +1,196 @@
+<div class="mba-marketing-container">
+  <div class="mba-marketing-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <div class="header-content">
+      <span class="icon">📱</span>
+      <h2>MBA in Marketing</h2>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'overview'"
+      (click)="setActiveTab('overview')">
+      Overview
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'colleges'"
+      (click)="setActiveTab('colleges')">
+      Top Colleges
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'curriculum'"
+      (click)="setActiveTab('curriculum')">
+      Curriculum
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'careers'"
+      (click)="setActiveTab('careers')">
+      Career Roles
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'industries'"
+      (click)="setActiveTab('industries')">
+      Industries
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'skills'"
+      (click)="setActiveTab('skills')">
+      Skills Required
+    </button>
+  </div>
+
+  <div class="mba-marketing-body">
+    <!-- Overview Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+      <h3 class="section-title">MBA in Marketing - Program Overview</h3>
+      
+      <div class="overview-card">
+        <p class="overview-desc">{{ overview.description }}</p>
+        
+        <div class="overview-stats">
+          <div class="stat-item">
+            <span class="stat-label">Duration</span>
+            <span class="stat-value">{{ overview.duration }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Eligibility</span>
+            <span class="stat-value">{{ overview.eligibility }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Average Fees</span>
+            <span class="stat-value">{{ overview.avgFees }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Average Salary</span>
+            <span class="stat-value">{{ overview.avgSalary }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admission-timeline">
+        <h4>Admission Process Timeline</h4>
+        <div class="timeline-grid">
+          <div class="timeline-item" *ngFor="let step of admissionProcess">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h5>{{ step.step }}</h5>
+              <p>{{ step.description }}</p>
+              <span class="timeline-date">{{ step.timeline }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Colleges Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'colleges'">
+      <h3 class="section-title">Top Colleges for MBA in Marketing</h3>
+      <div class="colleges-grid">
+        <div class="college-card" *ngFor="let college of topColleges">
+          <h4>{{ college.name }}</h4>
+          <p class="location">📍 {{ college.location }}</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">{{ college.fees }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Avg Package:</span>
+              <span class="value">{{ college.avgPackage }}</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">⭐</span>
+            {{ college.speciality }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curriculum Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'curriculum'">
+      <h3 class="section-title">Core Subjects & Topics</h3>
+      <div class="subjects-grid">
+        <div class="subject-card" *ngFor="let subject of coreSubjects">
+          <div class="subject-icon">{{ subject.icon }}</div>
+          <h4>{{ subject.name }}</h4>
+          <ul class="topics-list">
+            <li *ngFor="let topic of subject.topics">{{ topic }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Roles Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'careers'">
+      <h3 class="section-title">Career Opportunities in Marketing</h3>
+      <div class="careers-grid">
+        <div class="career-card" *ngFor="let role of careerRoles">
+          <div class="career-header">
+            <h4>{{ role.title }}</h4>
+            <span class="salary-badge">{{ role.salary }}</span>
+          </div>
+          <p class="career-desc">{{ role.description }}</p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag" *ngFor="let company of role.companies">
+                {{ company }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industries Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'industries'">
+      <h3 class="section-title">Top Industries Hiring MBA Marketing Graduates</h3>
+      <div class="industries-grid">
+        <div class="industry-card" *ngFor="let industry of industries">
+          <div class="industry-icon">{{ industry.icon }}</div>
+          <h4>{{ industry.name }}</h4>
+          <p class="industry-desc">{{ industry.description }}</p>
+          <div class="opportunities-box">
+            <span class="opp-label">💼 Opportunities:</span>
+            <p>{{ industry.opportunities }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Required Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'skills'">
+      <h3 class="section-title">Essential Skills for Marketing Professionals</h3>
+      <div class="skills-grid">
+        <div class="skill-category" *ngFor="let skillSet of skillsRequired">
+          <div class="category-header">
+            <h4>{{ skillSet.category }}</h4>
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag" *ngFor="let skill of skillSet.skills">
+              {{ skill }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <h3>Ready to Build Your Marketing Career?</h3>
+        <p>Get personalized guidance from our expert counselors</p>
+        <button class="cta-btn">Book Free Consultation</button>
+      </div>
+    </div>
+  </div>
+</div>

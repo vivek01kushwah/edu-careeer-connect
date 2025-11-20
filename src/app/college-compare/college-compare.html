@@ -1,0 +1,473 @@
+<!-- college-compare.component.html -->
+<div class="college-compare-wrapper">
+  
+  <!-- Selection View -->
+  <div *ngIf="!showComparison" class="selection-view">
+    <div class="header">
+      <h1 class="title">College Compare</h1>
+      <p class="subtitle">Select colleges and courses to compare side by side</p>
+    </div>
+
+    <div class="compare-grid">
+      <div *ngFor="let college of selectedColleges; let i = index" class="compare-slot">
+        
+        <!-- Empty Slot -->
+        <div *ngIf="!college" class="empty-slot">
+          <button class="add-btn" (click)="toggleDropdown(i)">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Add College
+          </button>
+
+          <!-- College Dropdown -->
+          <div *ngIf="showDropdown === i" class="dropdown" (click)="$event.stopPropagation()">
+            <input 
+              type="text" 
+              class="search-input" 
+              placeholder="Search colleges..." 
+              [(ngModel)]="searchTerm"
+              (click)="$event.stopPropagation()">
+            <div class="college-list">
+              <div *ngFor="let c of getFilteredColleges()" 
+                   class="college-option" 
+                   (click)="selectCollege(c, i)">
+                <div class="option-info">
+                  <div class="option-name">{{ c.name }}</div>
+                  <div class="option-location">{{ c.location }}, {{ c.state }}</div>
+                </div>
+                <div class="option-rank">#{{ c.rank }}</div>
+              </div>
+              <div *ngIf="getFilteredColleges().length === 0" class="no-results">
+                No colleges found
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- College Card -->
+        <div *ngIf="college" class="college-card">
+          <button class="close-btn" (click)="removeCollege(i)">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+          <div class="rank-badge">#{{ college.rank }}</div>
+          <img [src]="college.image" [alt]="college.name" class="college-img">
+          <div class="card-content">
+            <h3 class="college-name">{{ college.name }}</h3>
+            <p class="college-location">{{ college.location }}, {{ college.state }}</p>
+            <div class="rating">
+              <svg *ngFor="let star of getStars(college.rating)" 
+                   class="star" 
+                   [class.filled]="star === 1" 
+                   fill="currentColor" 
+                   viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <span>{{ college.rating }}</span>
+            </div>
+
+            <!-- Course Selection Section -->
+            <div class="course-selection-wrapper">
+              <button 
+                *ngIf="!selectedCourses[i]" 
+                class="select-course-btn" 
+                (click)="toggleCourseDropdown(i); $event.stopPropagation()">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Select Course
+              </button>
+
+              <div *ngIf="selectedCourses[i]" class="selected-course">
+                <div class="course-text">{{ selectedCourses[i] }}</div>
+                <button class="change-course-btn" (click)="toggleCourseDropdown(i); $event.stopPropagation()">
+                  Change
+                </button>
+              </div>
+
+              <!-- Course Dropdown -->
+              <div *ngIf="showCourseDropdown === i" class="dropdown course-dropdown" (click)="$event.stopPropagation()">
+                <input 
+                  type="text" 
+                  class="search-input" 
+                  placeholder="Search courses..." 
+                  [(ngModel)]="courseSearchTerm"
+                  (click)="$event.stopPropagation()">
+                <div class="college-list">
+                  <div *ngFor="let course of getFilteredCourses()" 
+                       class="college-option course-option" 
+                       (click)="selectCourse(course, i)">
+                    <div class="option-info">
+                      <div class="option-name">{{ course }}</div>
+                    </div>
+                  </div>
+                  <div *ngIf="getFilteredCourses().length === 0" class="no-results">
+                    No courses found
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="compare-now-btn" [disabled]="!canCompare()" (click)="compareNow()">
+      Compare Now
+    </button>
+  </div>
+
+  <!-- Comparison View -->
+  <div *ngIf="showComparison" class="comparison-view">
+    <div class="comparison-header">
+      <button class="back-btn" (click)="backToSelection()">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Back
+      </button>
+      <h1 class="title">Course Comparison</h1>
+      <div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" [class.active]="activeTab === 'course'" (click)="setActiveTab('course')">
+        Course Details
+      </button>
+      <button class="tab" [class.active]="activeTab === 'placement'" (click)="setActiveTab('placement')">
+        Placements
+      </button>
+      <button class="tab" [class.active]="activeTab === 'facilities'" (click)="setActiveTab('facilities')">
+        Facilities
+      </button>
+      <button class="tab" [class.active]="activeTab === 'reviews'" (click)="setActiveTab('reviews')">
+        Reviews
+      </button>
+    </div>
+
+    <!-- Course Details Tab -->
+    <div *ngIf="activeTab === 'course'" class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th class="row-header">Course Details</th>
+            <th *ngFor="let college of selectedColleges; let i = index">
+              <div *ngIf="college" class="college-header">
+                <div class="header-college-name">{{ college.name }}</div>
+                <div class="header-course-name">{{ selectedCourses[i] }}</div>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-header">
+            <td [attr.colspan]="getColspan()">
+              <strong>Cost To Study</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">First Year Fees</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.fees.firstYear }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Hostel Fees</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.fees.hostel }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Total Fees</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">
+                <strong>{{ college.fees.total }}</strong> ({{ college.fees.duration }})
+              </ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr class="section-header">
+            <td [attr.colspan]="getColspan()">
+              <strong>Eligibility</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Exam</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.eligibility.exam }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Cutoff</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.eligibility.cutoff }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr class="section-header">
+            <td [attr.colspan]="getColspan()">
+              <strong>General Course Details</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Duration</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.generalDetails.duration }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Course Offered</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.generalDetails.courseOffered }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Total Seats</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.generalDetails.totalSeats }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Mode</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.generalDetails.mode }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr class="section-header">
+            <td [attr.colspan]="getColspan()">
+              <strong>College Course Details</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Total Courses</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.courses.total }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">B.Tech Courses</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.courses.btech }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">M.Tech Courses</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.courses.mtech }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Placements Tab -->
+    <div *ngIf="activeTab === 'placement'" class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th class="row-header">Placement Details</th>
+            <th *ngFor="let college of selectedColleges; let i = index">
+              <div *ngIf="college" class="college-header">
+                <div class="header-college-name">{{ college.name }}</div>
+                <div class="header-course-name">{{ selectedCourses[i] }}</div>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label">Average Package</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">
+                <strong>{{ college.placements.average }}</strong>
+              </ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Highest Package</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">
+                <strong>{{ college.placements.highest }}</strong>
+              </ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Median Package</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.placements.median }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Placement Rate</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.placements.placementRate }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr class="section-header">
+            <td [attr.colspan]="getColspan()">
+              <strong>Top Recruiters</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Companies</td>
+            <td *ngFor="let college of selectedColleges">
+              <div *ngIf="college" class="recruiters">
+                <span *ngFor="let recruiter of college.placements.topRecruiters" class="recruiter-tag">
+                  {{ recruiter }}
+                </span>
+              </div>
+              <ng-container *ngIf="!college">-</ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Facilities Tab -->
+    <div *ngIf="activeTab === 'facilities'" class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th class="row-header">Facilities</th>
+            <th *ngFor="let college of selectedColleges; let i = index">
+              <div *ngIf="college" class="college-header">
+                <div class="header-college-name">{{ college.name }}</div>
+                <div class="header-course-name">{{ selectedCourses[i] }}</div>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label">Hostel</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.facilities.hostel }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Library</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.facilities.library }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Sports</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.facilities.sports }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Labs</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.facilities.labs }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">WiFi</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.facilities.wifi }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Cafeteria</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.facilities.cafeteria }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div *ngIf="activeTab === 'reviews'" class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th class="row-header">Reviews</th>
+            <th *ngFor="let college of selectedColleges; let i = index">
+              <div *ngIf="college" class="college-header">
+                <div class="header-college-name">{{ college.name }}</div>
+                <div class="header-course-name">{{ selectedCourses[i] }}</div>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label">Overall Rating</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">
+                <strong>{{ college.reviews.overall }}/5</strong>
+              </ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Academics</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.reviews.academics }}/5</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Accommodation</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.reviews.accommodation }}/5</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Faculty</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.reviews.faculty }}/5</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Infrastructure</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.reviews.infrastructure }}/5</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Placements</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.reviews.placements }}/5</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Total Reviews</td>
+            <td *ngFor="let college of selectedColleges">
+              <ng-container *ngIf="college; else dash">{{ college.reviews.totalReviews }}</ng-container>
+              <ng-template #dash>-</ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

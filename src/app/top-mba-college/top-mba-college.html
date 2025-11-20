@@ -1,0 +1,159 @@
+<div class="mba-container">
+
+  <div class="mba-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>Top MBA Colleges in India</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn" [class.active]="activeTab === 'top-colleges'" (click)="setActiveTab('top-colleges')">Top Colleges</button>
+    <button class="tab-btn" [class.active]="activeTab === 'admission'" (click)="setActiveTab('admission')">Admission Process</button>
+    <button class="tab-btn" [class.active]="activeTab === 'eligibility'" (click)="setActiveTab('eligibility')">Eligibility</button>
+    <button class="tab-btn" [class.active]="activeTab === 'specializations'" (click)="setActiveTab('specializations')">Specializations</button>
+    <button class="tab-btn" [class.active]="activeTab === 'careers'" (click)="setActiveTab('careers')">Career Opportunities</button>
+  </div>
+
+  <div class="mba-body">
+
+    <!-- Top Colleges -->
+    <div class="tab-content" *ngIf="activeTab === 'top-colleges'">
+      <h3 class="section-title">Top 10 MBA Colleges in India 2025</h3>
+      <div class="colleges-grid">
+        <div class="college-card" *ngFor="let college of topMBAColleges">
+          <div class="college-rank">
+            <span class="rank-badge">#{{ college.rank }}</span>
+            <span class="nirf-badge">NIRF {{ college.nirf }}</span>
+          </div>
+
+          <div class="college-info">
+            <h4>{{ college.name }}</h4>
+            <p class="location">📍 {{ college.location }}</p>
+
+            <div class="college-details">
+              <div class="detail-item">
+                <span class="label">Fees:</span>
+                <span class="value">{{ college.fees }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Avg Package:</span>
+                <span class="value">{{ college.avgPackage }}</span>
+              </div>
+            </div>
+
+            <div class="highlights">
+              <span class="highlight-tag" *ngFor="let h of college.highlights">{{ h }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admission Process -->
+    <div class="tab-content" *ngIf="activeTab === 'admission'">
+      <h3 class="section-title">MBA Admission Process</h3>
+      <div class="process-timeline">
+        <div class="process-step" *ngFor="let step of admissionProcess">
+          <div class="step-number">{{ step.step }}</div>
+          <div class="step-content">
+            <h4>{{ step.title }}</h4>
+            <p class="step-description">{{ step.description }}</p>
+            <ul class="step-details">
+              <li *ngFor="let detail of step.details">{{ detail }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eligibility -->
+    <div class="tab-content" *ngIf="activeTab === 'eligibility'">
+      <h3 class="section-title">Eligibility Requirements for MBA</h3>
+
+      <div class="eligibility-grid">
+        <div class="eligibility-card" *ngFor="let req of eligibilityRequirements">
+          <h4>{{ req.category }}</h4>
+          <ul class="requirements-list">
+            <li *ngFor="let item of req.requirements">
+              <span class="check-icon">✓</span> {{ item }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h4>💡 Important Note</h4>
+        <p>Requirements vary for each college. Always check official websites for accurate details.</p>
+      </div>
+    </div>
+
+    <!-- Specializations -->
+    <div class="tab-content" *ngIf="activeTab === 'specializations'">
+      <h3 class="section-title">Popular MBA Specializations</h3>
+
+      <div class="specializations-grid">
+        <div class="specialization-card" *ngFor="let spec of specializations">
+          <div class="spec-icon">{{ spec.icon }}</div>
+          <h4>{{ spec.name }}</h4>
+          <p class="spec-description">{{ spec.description }}</p>
+
+          <div class="career-paths">
+            <p class="careers-label">Career Paths:</p>
+            <ul>
+              <li *ngFor="let c of spec.careers">{{ c }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Opportunities -->
+    <div class="tab-content" *ngIf="activeTab === 'careers'">
+      <h3 class="section-title">Career Opportunities After MBA</h3>
+
+      <div class="careers-section">
+        <div class="career-category">
+          <h4>🏢 Top Recruiting Sectors</h4>
+          <div class="tags-container">
+            <span class="career-tag" *ngFor="let s of careerOpportunities.sectors">{{ s }}</span>
+          </div>
+        </div>
+
+        <div class="career-category">
+          <h4>💼 Popular Job Roles</h4>
+          <div class="tags-container">
+            <span class="career-tag" *ngFor="let r of careerOpportunities.roles">{{ r }}</span>
+          </div>
+        </div>
+
+        <div class="packages-section">
+          <h4>💰 Salary Packages</h4>
+          <div class="package-cards">
+            <div class="package-card">
+              <span class="package-label">Average Package</span>
+              <span class="package-value">{{ careerOpportunities.packages.avg }}</span>
+            </div>
+            <div class="package-card">
+              <span class="package-label">Top Package</span>
+              <span class="package-value">{{ careerOpportunities.packages.top }}</span>
+            </div>
+            <div class="package-card">
+              <span class="package-label">International</span>
+              <span class="package-value">{{ careerOpportunities.packages.international }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <h3>Ready to Start Your MBA Journey?</h3>
+        <p>Get expert guidance from our counselors</p>
+        <button class="cta-btn">Book Free Consultation</button>
+      </div>
+    </div>
+
+  </div>
+</div>

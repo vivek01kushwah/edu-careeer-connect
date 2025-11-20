@@ -1,0 +1,22 @@
+<div class="nit-container">
+  <div class="nit-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>Top NITs in India</h2>
+  </div>
+  
+  <div class="nit-body">
+    <div class="nit-list">
+      <div class="nit-card" *ngFor="let nit of topNITs">
+        <div class="nit-rank">#{{ nit.rank }}</div>
+        <div class="nit-info">
+          <h3>{{ nit.name }}</h3>
+          <p>{{ nit.location }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,205 @@
+<div class="entrance-exams-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <h1 class="main-title">Entrance Exams In India 🎓</h1>
+      
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Search Entrance Exams (e.g., JEE, NEET, CAT)"
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="searchExams()"
+          (input)="searchQuery.length === 0 && clearSearch()"
+        >
+        <i class="search-icon" (click)="searchExams()">🔍</i>
+      </div>
+
+      <!-- Top Exams Quick Links -->
+      <div class="top-exams">
+        <a *ngFor="let exam of topExams" class="exam-link" (click)="searchTopExam(exam)">{{ exam }}</a>
+      </div>
+    </div>
+
+    <div class="header-illustration">
+      <div class="illustration-content">
+        <div class="illustration-icon">📚</div>
+        <div class="illustration-icon">✏️</div>
+        <div class="illustration-icon">🎯</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Pills -->
+  <div class="category-section">
+    <h2 class="section-title">Exams Category</h2>
+    <div class="category-pills">
+      <button 
+        *ngFor="let category of categories" 
+        class="category-pill"
+        [class.active]="selectedCategory === category.id"
+        (click)="selectCategory(category.id)"
+      >
+        <span class="category-icon">{{ category.icon }}</span>
+        {{ category.name }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Results -->
+  <div *ngIf="isSearchActive" class="search-results-section">
+    <div class="search-results-header">
+      <h3 class="section-title">
+        Search Results for "{{ searchQuery }}" 
+        <span class="results-count">({{ filteredExams.length }} exams found)</span>
+      </h3>
+      <button class="clear-search-btn" (click)="clearSearch()">Clear Search ✕</button>
+    </div>
+
+    <div *ngIf="filteredExams.length === 0" class="no-results">
+      <div class="no-results-icon">🔍</div>
+      <h3>No exams found</h3>
+      <p>Try searching with different keywords like exam names, categories, or abbreviations</p>
+    </div>
+
+    <div *ngIf="filteredExams.length > 0" class="exams-grid">
+      <div *ngFor="let exam of filteredExams" class="exam-card">
+        <!-- Exam Header -->
+        <div class="exam-header">
+          <div class="exam-logo">
+            <span class="exam-logo-icon">{{ exam.logo }}</span>
+          </div>
+          <div class="exam-info">
+            <h4 class="exam-name">{{ exam.name }}</h4>
+            <p class="exam-full-name">{{ exam.fullName }}</p>
+          </div>
+          <div class="exam-type-badge" [class.online]="exam.examType === 'Online Exam'">
+            {{ exam.examType }}
+          </div>
+        </div>
+
+        <!-- Exam Details -->
+        <div class="exam-details">
+          <div class="detail-row">
+            <span class="detail-label">📅 Exam Date</span>
+            <span class="detail-value">{{ exam.examDate }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">📝 Application Form</span>
+            <span class="detail-value">{{ exam.applicationForm }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">🎯 Result Announce</span>
+            <span class="detail-value">{{ exam.resultAnnounce }}</span>
+          </div>
+        </div>
+
+        <!-- Exam Actions -->
+        <div class="exam-actions">
+          <div class="action-links">
+            <a (click)="viewApplicationProcess(exam.id)" class="action-link">
+              Application Process →
+            </a>
+            <a (click)="viewExamPattern(exam.id)" class="action-link">
+              Exam Pattern →
+            </a>
+          </div>
+          <div class="action-links">
+            <a (click)="viewPreviousYearPaper(exam.id)" class="action-link">
+              Previous Year Paper →
+            </a>
+          </div>
+          <button (click)="applyNow(exam.id)" class="apply-btn">
+            Apply Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exams Display by Category -->
+  <div class="exams-display" *ngIf="!isSearchActive">
+    <!-- Show message when no category is selected -->
+    <div *ngIf="!selectedCategory" class="no-category-selected">
+      <div class="no-category-icon">👆</div>
+      <h3>Select a Category</h3>
+      <p>Please select a category from above to view entrance exams</p>
+    </div>
+
+    <!-- Show selected category exams -->
+    <div *ngFor="let category of categories" [id]="'category-' + category.id" class="category-exams">
+      <ng-container *ngIf="selectedCategory === category.id && getExamsByCategory(category.id).length > 0">
+        <div class="category-header">
+          <h3 class="category-title">
+            <span class="category-title-icon">{{ category.icon }}</span>
+            {{ category.name }} Exams
+          </h3>
+          <p class="category-description">Total {{ getTotalExamsCount(category.id) }} exams available</p>
+        </div>
+
+        <div class="exams-grid">
+          <div *ngFor="let exam of getExamsByCategory(category.id)" class="exam-card">
+            <!-- Exam Header -->
+            <div class="exam-header">
+              <div class="exam-logo">
+                <span class="exam-logo-icon">{{ exam.logo }}</span>
+              </div>
+              <div class="exam-info">
+                <h4 class="exam-name">{{ exam.name }}</h4>
+                <p class="exam-full-name">{{ exam.fullName }}</p>
+              </div>
+              <div class="exam-type-badge" [class.online]="exam.examType === 'Online Exam'">
+                {{ exam.examType }}
+              </div>
+            </div>
+
+            <!-- Exam Details -->
+            <div class="exam-details">
+              <div class="detail-row">
+                <span class="detail-label">📅 Exam Date</span>
+                <span class="detail-value">{{ exam.examDate }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">📝 Application Form</span>
+                <span class="detail-value">{{ exam.applicationForm }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">🎯 Result Announce</span>
+                <span class="detail-value">{{ exam.resultAnnounce }}</span>
+              </div>
+            </div>
+
+            <!-- Exam Actions -->
+            <div class="exam-actions">
+              <div class="action-links">
+                <a (click)="viewApplicationProcess(exam.id)" class="action-link">
+                  Application Process →
+                </a>
+                <a (click)="viewExamPattern(exam.id)" class="action-link">
+                  Exam Pattern →
+                </a>
+              </div>
+              <div class="action-links">
+                <a (click)="viewPreviousYearPaper(exam.id)" class="action-link">
+                  Previous Year Paper →
+                </a>
+              </div>
+              <button (click)="applyNow(exam.id)" class="apply-btn">
+                Apply Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- View All Button -->
+        <!-- <div class="view-all-container" *ngIf="getTotalExamsCount(category.id) > 6">
+          <button (click)="viewAllExams(category.id)" class="view-all-btn">
+            View All {{ category.name }} Exams ({{ getTotalExamsCount(category.id) }}) →
+          </button>
+        </div> -->
+      </ng-container>
+    </div>
+  </div>
+</div>

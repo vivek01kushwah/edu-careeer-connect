@@ -1,0 +1,179 @@
+<div class="about-page">
+
+  <!-- PAGE HEADER -->
+  <div class="about-header">
+    <button class="back-btn" (click)="onClose()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <h2>About EduCareer Connect</h2>
+      <p class="header-subtitle">Empowering Students to Achieve Their Dreams</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="about-main">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">About EduCareer Connect</h1>
+        <p class="hero-subtitle">Empowering Students to Achieve Their Educational Dreams</p>
+        <div class="hero-description">
+          <p>
+            We believe every student deserves access to quality education guidance.  
+            Our mission is to bridge the gap between students and their dream institutions  
+            through personalized counseling, comprehensive resources, and advanced technology.
+          </p>
+        </div>
+
+        <div class="hero-cta">
+          <button class="cta-primary" (click)="scrollToSection('mission')">Our Mission</button>
+          <button class="cta-secondary" (click)="scrollToSection('team')">Meet Our Team</button>
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="floating-element element-1">🎓</div>
+        <div class="floating-element element-2">📚</div>
+        <div class="floating-element element-3">🌟</div>
+        <div class="floating-element element-4">🚀</div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics-section">
+      <div class="stats-container">
+        <div class="stat-card" *ngFor="let stat of statistics" [style.border-color]="stat.color">
+          <div class="stat-icon" [style.background]="stat.color">{{ stat.icon }}</div>
+          <div class="stat-value" [style.color]="stat.color">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section" id="mission">
+      <div class="mission-container">
+
+        <div class="mission-card">
+          <div class="card-icon">🎯</div>
+          <h2 class="card-title">Our Mission</h2>
+          <p class="card-description">
+            To provide accessible, transparent, and personalized educational guidance  
+            that empowers students to make informed academic decisions.
+          </p>
+        </div>
+
+        <div class="mission-card">
+          <div class="card-icon">🔭</div>
+          <h2 class="card-title">Our Vision</h2>
+          <p class="card-description">
+            To become India's most trusted education platform, helping millions of students  
+            discover and achieve their fullest potential.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="section-header">
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-subtitle">The principles that guide everything we do</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card" *ngFor="let value of values">
+          <div class="value-icon">{{ value.icon }}</div>
+          <h3 class="value-title">{{ value.title }}</h3>
+          <p class="value-description">{{ value.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+      <div class="section-header">
+        <h2 class="section-title">Our Journey</h2>
+        <p class="section-subtitle">Milestones that built who we are today</p>
+      </div>
+
+      <div class="timeline">
+        <div 
+          class="timeline-item"
+          *ngFor="let achievement of achievements; let i = index"
+          [class.timeline-left]="i % 2 === 0"
+          [class.timeline-right]="i % 2 !== 0">
+
+          <div class="timeline-content">
+            <div class="timeline-icon">{{ achievement.icon }}</div>
+            <div class="timeline-year">{{ achievement.year }}</div>
+            <h3 class="timeline-title">{{ achievement.title }}</h3>
+            <p class="timeline-description">{{ achievement.description }}</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+      <div class="section-header">
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-subtitle">Experts dedicated to your success</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card" *ngFor="let member of teamMembers">
+
+          <div class="member-image">{{ member.image }}</div>
+
+          <h3 class="member-name">{{ member.name }}</h3>
+          <p class="member-role">{{ member.role }}</p>
+          <p class="member-bio">{{ member.bio }}</p>
+
+          <div class="member-social">
+            <a 
+              *ngIf="member.social.linkedin" 
+              [href]="member.social.linkedin" 
+              class="social-link linkedin">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a 
+              *ngIf="member.social.twitter" 
+              [href]="member.social.twitter" 
+              class="social-link twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+
+            <a 
+              *ngIf="member.social.email" 
+              [href]="'mailto:' + member.social.email" 
+              class="social-link email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Start Your Journey?</h2>
+        <p class="cta-description">Join thousands of students who have found success with EduCareer Connect</p>
+
+        <div class="cta-buttons">
+          <button class="btn-primary"><a routerLink="/auth/login">Get Started</a></button>
+          <button class="btn-secondary"><a routerLink="/contact-us">Contact Us</a></button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

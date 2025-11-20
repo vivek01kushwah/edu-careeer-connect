@@ -1,1 +1,112 @@
-/* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files
+:root {
+  --main-bg-color: white;
+  --main-text-color: black;
+  --topcourse-gradient: linear-gradient(135deg, #c0b1a6 0%, #462535 70%);
+  --cta-header:linear-gradient(135deg, #8daf99 0%, #1e5b50 100%);
+
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+} */
+
+
+:root {
+  --main-bg-color: white;
+  --main-text-color: black;
+  --topcourse-gradient: linear-gradient(135deg, #c0b1a6 0%, #462535 70%);
+  --cta-header: linear-gradient(135deg, #8daf99 0%, #1e5b50 100%);
+  --background-white: white;
+  
+  /* Primary Colors */
+  --primary-red: #dc2626;
+  --primary-red-dark: #991b1b;
+  --primary-purple: #7c3aed;
+  --primary-purple-dark: #5b21b6;
+  --primary-orange: #f97316;
+  --primary-blue: #aec4f1;
+  --primary-blue-dark: #a0b1df;
+  --primary-green: #22c55e;
+  --primary-yellow: #f59e0b;
+  
+  /* Gray Scale */
+  --gray-50: #f9fafb;
+  --gray-100: #f1f5f9;
+  --gray-200: #e5e7eb;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-900: #1e293b;
+  
+  /* Red Scale */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  
+  /* Orange Scale */
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  
+  /* Yellow Scale */
+  --yellow-50: #fef3c7;
+  --yellow-100: #fde68a;
+  --yellow-text: #78350f;
+  
+  /* Blue Scale */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  
+  /* Gray Light Scale */
+  --gray-light-50: #f8fafc;
+  --gray-light-100: #f1f5f9;
+  --gray-border: #e2e8f0;
+  
+  /* Green Scale */
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #d1fae5;
+  --green-300: #a7f3d0;
+  --green-600: #166534;
+  --green-700: #15803d;
+  
+  /* Purple Scale */
+  --purple-50: #faf5ff;
+  --purple-100: #f5f3ff;
+  --purple-200: #ede9fe;
+  --purple-300: #e9d5ff;
+  --purple-600: #7c3aed;
+  
+  /* Overlay & Shadow Colors */
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+  --white-overlay-20: rgba(255, 255, 255, 0.2);
+  --white-overlay-30: rgba(255, 255, 255, 0.3);
+  --white-overlay-90: rgba(255, 255, 255, 0.9);
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.15);
+  --shadow-dark: rgba(0, 0, 0, 0.3);
+  --shadow-red: rgba(220, 38, 38, 0.15);
+  --shadow-red-hover: rgba(220, 38, 38, 0.2);
+  --shadow-purple: rgba(124, 58, 237, 0.15);
+  --shadow-purple-hover: rgba(124, 58, 237, 0.2);
+  --shadow-purple-dark: rgba(124, 58, 237, 0.3);
+  --shadow-blue: rgba(37, 99, 235, 0.15);
+  
+  /* Social Media Brand Colors */
+  --linkedin-blue: #0077b5;
+  --twitter-blue: #1da1f2;
+  --gmail-red: #ea4335;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}

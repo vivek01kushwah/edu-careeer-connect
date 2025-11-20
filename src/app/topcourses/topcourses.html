@@ -1,0 +1,20 @@
+
+<div class="top-courses-container">
+  <h1 class="title">Top Courses</h1>
+  
+  <div class="courses-grid">
+    <button 
+      *ngFor="let course of courses" 
+      class="course-button"
+      (click)="navigateToCourse(course.route)"
+    >
+      {{ course.name }}
+      <span class="arrow-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6 8H10M10 8L8 6M10 8L8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </button>
+  </div>
+</div>

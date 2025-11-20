@@ -1,0 +1,277 @@
+/* MAIN FULL PAGE CONTAINER */
+.nursing-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER BAR */
+.nursing-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 30px;
+  background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.nursing-header h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateX(-2px);
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: white;
+  border-bottom: 2px solid #e0e0e0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 15px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #555;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s;
+  min-width: 140px;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: rgba(233,30,99,0.1);
+  color: #e91e63;
+}
+
+.tab-btn.active {
+  color: #e91e63;
+  border-bottom-color: #e91e63;
+  background: rgba(233,30,99,0.08);
+}
+
+/* CONTENT WRAPPER */
+.nursing-body {
+  padding: 24px 16px;
+  flex: 1;
+}
+
+/* TITLES */
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+/* TAB CONTENT ANIMATION */
+.tab-content {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* OVERVIEW */
+.icon-wrapper {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #e91e63;
+}
+
+.overview-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* STATS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg,#e91e63 0%,#c2185b 100%);
+  color: white;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* SUBJECTS GRID */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 16px;
+}
+
+.subject-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  padding: 16px;
+  border-radius: 10px;
+  display: flex;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.subject-card:hover {
+  border-color: #e91e63;
+  box-shadow: 0 4px 12px rgba(233,30,99,0.25);
+  transform: translateY(-2px);
+}
+
+/* CAREER OPTIONS */
+.career-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.career-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.career-card:hover {
+  border-color: #e91e63;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateX(4px);
+}
+
+.career-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* SALARY BADGE */
+.salary-badge {
+  background: linear-gradient(135deg,#e91e63 0%,#c2185b 100%);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* COLLEGE LIST */
+.colleges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.college-item {
+  background: #f8f9fa;
+  border-left: 4px solid #e91e63;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  transition: 0.3s;
+}
+
+.college-item:hover {
+  transform: translateX(4px);
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* COLLEGE NUMBER */
+.college-number {
+  background: linear-gradient(135deg,#e91e63 0%,#c2185b 100%);
+  color: white;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SKILLS */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skill-item {
+  background: #f8f9fa;
+  border-left: 4px solid #e91e63;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+}
+
+.skill-icon {
+  background: linear-gradient(135deg,#e91e63 0%,#c2185b 100%);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+
+  .nursing-header {
+    padding: 20px;
+  }
+
+  .nursing-header h2 {
+    font-size: 22px;
+  }
+
+  .tab-btn {
+    min-width: 120px;
+  }
+
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}

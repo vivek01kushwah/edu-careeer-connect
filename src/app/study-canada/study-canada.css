@@ -1,0 +1,261 @@
+/* Canada Full Page Container */
+.canada-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.canada-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 30px;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Back button */
+.back-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  color: white;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateX(-2px);
+}
+
+.canada-header h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: white;
+  border-bottom: 2px solid #e0e0e0;
+  overflow-x: auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 16px 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: #666;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s;
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+.tab-btn:hover {
+  background: rgba(220,38,38,0.1);
+  color: #dc2626;
+}
+
+.tab-btn.active {
+  color: #dc2626;
+  border-bottom-color: #dc2626;
+  background: rgba(220,38,38,0.06);
+}
+
+/* Body */
+.canada-body {
+  padding: 24px 16px;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Animation */
+.tab-content {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Overview */
+.icon-wrapper {
+  margin-bottom: 24px;
+  color: #dc2626;
+}
+
+.overview-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg,#dc2626 0%,#991b1b 100%);
+  color: white;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* Cost Section */
+.cost-section {
+  background: #f8f9fa;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.cost-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.cost-item.total {
+  border-top: 2px solid #dc2626;
+  border-bottom: 0;
+  padding-top: 16px;
+  font-weight: 600;
+}
+
+.cost-value {
+  color: #dc2626;
+}
+
+/* Universities */
+.university-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.university-card {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  padding: 20px 24px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  transition: 0.3s;
+}
+
+.university-card:hover {
+  border-color: #dc2626;
+  box-shadow: 0 4px 16px rgba(220,38,38,0.25);
+  transform: translateY(-2px);
+}
+
+.uni-rank {
+  font-size: 36px;
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* Courses */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 16px;
+}
+
+.course-card {
+  display: flex;
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  border-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.25);
+  transform: translateY(-2px);
+}
+
+/* Requirements */
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 20px;
+}
+
+.requirement-card {
+  display: flex;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  transition: 0.3s;
+}
+
+.requirement-card:hover {
+  border-color: #dc2626;
+  box-shadow: 0 4px 16px rgba(220,38,38,0.25);
+}
+
+/* Benefits */
+.benefit-item {
+  display: flex;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  gap: 16px;
+  border-left: 4px solid #dc2626;
+}
+
+.benefit-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#dc2626 0%,#991b1b 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .canada-header { padding: 20px; }
+  .canada-header h2 { font-size: 22px; }
+
+  .tab-btn { min-width: 120px; }
+
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+
+  .university-card { grid-template-columns: 60px 1fr; }
+
+  .courses-grid,
+  .requirements-grid { grid-template-columns: 1fr; }
+}

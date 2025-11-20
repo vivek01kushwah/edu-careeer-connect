@@ -1,0 +1,779 @@
+<!-- In your sidebar.html, update the search bar section -->
+
+<!-- Hero Section -->
+<section class="hero-section" (click)="onClickOutside($event)">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1>
+        <span id="typed"></span>
+      </h1>
+      <p>Explore 60,000+ colleges and 400,000+ courses across India</p>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-container">
+        <input 
+          type="text" 
+          placeholder="Search Colleges, Courses, or Exams..." 
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput()"
+          (focus)="onSearchInput()"
+        />
+        <button class="search-btn" (click)="onSearchClick()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          Search
+        </button>
+
+        <!-- Search Results Dropdown -->
+        <div class="search-results" *ngIf="showSearchResults && searchResults.length > 0">
+          <div 
+            class="search-result-item" 
+            *ngFor="let result of searchResults"
+            (click)="onSearchResultClick(result)">
+            
+            <!-- College Result -->
+            <div *ngIf="result.type === 'college'" class="result-college">
+              <div class="result-icon">🏛️</div>
+              <div class="result-info">
+                <div class="result-title">{{ result.name }}</div>
+                <div class="result-subtitle">{{ result.location }}</div>
+              </div>
+              <div class="result-badge">{{ result.rank }}</div>
+            </div>
+
+            <!-- Course Result -->
+            <div *ngIf="result.type === 'course'" class="result-course">
+              <div class="result-icon">📚</div>
+              <div class="result-info">
+                <div class="result-title">{{ result.name }}</div>
+                <div class="result-subtitle">{{ result.description }} • {{ result.colleges }} colleges</div>
+              </div>
+            </div>
+
+            <!-- Exam Result -->
+            <div *ngIf="result.type === 'exam'" class="result-exam">
+              <div class="result-icon">📝</div>
+              <div class="result-info">
+                <div class="result-title">{{ result.name }}</div>
+                <div class="result-subtitle">{{ result.fullName }} • {{ result.date }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Results Found -->
+        <div class="search-results" *ngIf="showSearchResults && searchResults.length === 0 && !isSearching">
+          <div class="no-results">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <p>No results found for "{{ searchQuery }}"</p>
+            <small>Try different keywords</small>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="search-results" *ngIf="isSearching">
+          <div class="searching">
+            <div class="spinner"></div>
+            <p>Searching...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rest of your HTML remains the same -->
+<!-- Study Goals Section -->
+<section class="study-goals-section">
+  <div class="container">
+    <h2 class="section-title">Select Your Study Goal</h2>
+
+    <div class="goals-grid">
+      <!-- Engineering Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(0)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Engineering</h3>
+          <p class="college-count">6343 Colleges</p>
+          <ul class="course-list">
+            <li>BE/B.Tech</li>
+            <li>Diploma in Engineering</li>
+            <li>ME/M.Tech</li>
+            <li>B.Tech (Lateral)</li>
+            <li class="hidden-course">Polytechnic</li>
+            <li class="hidden-course">B.E.</li>
+            <li class="hidden-course">M.E.</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(0, $event)">
+            <span class="more-text">{{ isCardExpanded(0) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Management Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(1)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="20" x2="12" y2="10"></line>
+            <line x1="18" y1="20" x2="18" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="16"></line>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Management</h3>
+          <p class="college-count">7964 Colleges</p>
+          <ul class="course-list">
+            <li>MBA/PGDM</li>
+            <li>BBA/BMS</li>
+            <li>Executive MBA</li>
+            <li>PGPM</li>
+            <li class="hidden-course">BHM</li>
+            <li class="hidden-course">Hotel Management</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(1, $event)">
+            <span class="more-text">{{ isCardExpanded(1) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Commerce Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(2)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Commerce</h3>
+          <p class="college-count">5052 Colleges</p>
+          <ul class="course-list">
+            <li>B.Com</li>
+            <li>M.Com</li>
+            <li>B.Com (Hons)</li>
+            <li>CA</li>
+            <li class="hidden-course">CS</li>
+            <li class="hidden-course">CMA</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(2, $event)">
+            <span class="more-text">{{ isCardExpanded(2) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Arts Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(3)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Arts</h3>
+          <p class="college-count">5709 Colleges</p>
+          <ul class="course-list">
+            <li>BA</li>
+            <li>MA</li>
+            <li>BFA</li>
+            <li>BSW</li>
+            <li class="hidden-course">B.Des</li>
+            <li class="hidden-course">M.Des</li>
+            <li class="hidden-course">Mass Communication</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(3, $event)">
+            <span class="more-text">{{ isCardExpanded(3) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Cards (Hidden by default) -->
+    <div class="goals-grid additional-cards" id="additionalCards" [class.show]="showAdditionalCards">
+      <!-- Science Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(4)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Science</h3>
+          <p class="college-count">8234 Colleges</p>
+          <ul class="course-list">
+            <li>B.Sc</li>
+            <li>M.Sc</li>
+            <li>PG Diploma</li>
+            <li>B.Sc (Hons)</li>
+            <li class="hidden-course">B.Tech Biotech</li>
+            <li class="hidden-course">M.Sc Physics</li>
+            <li class="hidden-course">M.Sc Chemistry</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(4, $event)">
+            <span class="more-text">{{ isCardExpanded(4) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Medical Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(5)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Medical</h3>
+          <p class="college-count">2480 Colleges</p>
+          <ul class="course-list">
+            <li>MBBS</li>
+            <li>PG Medical</li>
+            <li>BDS</li>
+            <li>Nursing</li>
+            <li class="hidden-course">BAMS</li>
+            <li class="hidden-course">BHMS</li>
+            <li class="hidden-course">B.Pharma</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(5, $event)">
+            <span class="more-text">{{ isCardExpanded(5) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Design Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(6)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Design</h3>
+          <p class="college-count">1452 Colleges</p>
+          <ul class="course-list">
+            <li>B.Des</li>
+            <li>M.Des</li>
+            <li>Fashion Design</li>
+            <li>Interior Design</li>
+            <li class="hidden-course">Graphic Design</li>
+            <li class="hidden-course">Product Design</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(6, $event)">
+            <span class="more-text">{{ isCardExpanded(6) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Law Card -->
+      <div class="goal-card" [class.expanded]="isCardExpanded(7)">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3h18v18H3z"></path>
+            <path d="M3 9h18"></path>
+            <path d="M9 21V9"></path>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Law</h3>
+          <p class="college-count">1876 Colleges</p>
+          <ul class="course-list">
+            <li>LLB</li>
+            <li>LLM</li>
+            <li>BA LLB</li>
+            <li>BBA LLB</li>
+            <li class="hidden-course">B.Com LLB</li>
+            <li class="hidden-course">Integrated Law</li>
+            <li class="hidden-course">Diploma in Law</li>
+          </ul>
+          <button class="show-more-btn" (click)="toggleCard(7, $event)">
+            <span class="more-text">{{ isCardExpanded(7) ? 'Show less' : 'Show more' }}</span>
+            <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- See All Button -->
+    <div class="see-all-container">
+      <button class="see-all-btn" [class.active]="showAdditionalCards" (click)="toggleSeeAll($event)">
+        <span class="see-all-text">{{ showAdditionalCards ? 'See less' : 'See all' }}</span>
+        <svg class="see-all-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- Explore Programs Section -->
+<section class="explore-programs-section">
+  <div class="container">
+    <h2 class="section-title">Explore Programs</h2>
+
+    <!-- Program Filter Pills -->
+    <div class="program-filters">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">BE/B.Tech</button>
+      <button class="filter-pill">MBA/PGDM</button>
+      <button class="filter-pill">MBBS</button>
+      <button class="filter-pill">ME/M.Tech</button>
+      <button class="filter-pill">B.Sc</button>
+      <button class="filter-pill">BA</button>
+      <button class="filter-pill">B.Com</button>
+      <button class="filter-pill">BCA</button>
+      <button class="filter-pill">BBA/BMS</button>
+      <button class="filter-pill">B.Sc (Hons)</button>
+      <button class="filter-pill-more">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Program Cards Grid -->
+    <div class="program-cards-grid">
+      <!-- Ranking Card -->
+      <div class="program-card">
+        <div class="program-card-header">
+          <h3>Ranking</h3>
+          <div class="program-card-icon">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect x='60' y='80' width='30' height='60' fill='%23ff9500'/%3E%3Crect x='100' y='50' width='30' height='90' fill='%23ffa726'/%3E%3Crect x='140' y='70' width='30' height='70' fill='%23ffb74d'/%3E%3Ccircle cx='180' cy='30' r='8' fill='%23ffd54f'/%3E%3Cpath d='M170,45 Q175,35 180,30 Q185,35 190,45' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E"
+              alt="Ranking">
+          </div>
+        </div>
+        <p class="program-card-desc">College ranked based on real data</p>
+        <div class="program-card-tags">
+          <span class="tag">EduCareer Connect - 2700</span>
+          <span class="tag">Indiatoday - 1813</span>
+        </div>
+        <div class="program-card-tags">
+          <span class="tag">IIRF - 1784</span>
+          <span class="tag">Outlook - 1361</span>
+        </div>
+        <a routerLink="/top-colleges"  class="program-card-link">Top Ranked Colleges in India ›</a>
+      </div>
+
+      <!-- Find Colleges Card -->
+      <div class="program-card">
+        <div class="program-card-header">
+          <h3>Find Colleges</h3>
+          <div class="program-card-icon">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect x='70' y='60' width='60' height='70' fill='%23ffa726' rx='5'/%3E%3Crect x='85' y='75' width='10' height='10' fill='%23fff'/%3E%3Crect x='105' y='75' width='10' height='10' fill='%23fff'/%3E%3Crect x='95' y='100' width='10' height='30' fill='%23333'/%3E%3Cpolygon points='70,60 100,35 130,60' fill='%23ff9500'/%3E%3Ccircle cx='160' cy='40' r='20' fill='%23ffd54f' opacity='0.3'/%3E%3Ccircle cx='160' cy='40' r='15' fill='none' stroke='%23ff9500' stroke-width='3'/%3E%3Cline x1='172' y1='52' x2='185' y2='65' stroke='%23ff9500' stroke-width='3'/%3E%3C/svg%3E"
+              alt="Find Colleges">
+          </div>
+        </div>
+        <p class="program-card-desc">Discover 19000+ colleges via preferences</p>
+        <div class="program-card-links-list">
+          <a href="#" class="list-link">Best MBA colleges in India</a>
+          <a href="#" class="list-link">Best BTech colleges in India</a>
+        </div>
+        <a href="#" class="program-card-link">Discover Top Colleges in India ›</a>
+      </div>
+
+      <!-- Compare Colleges Card -->
+      <div class="program-card">
+        <div class="program-card-header">
+          <h3>Compare Colleges</h3>
+          <div class="program-card-icon">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect x='50' y='50' width='40' height='50' fill='%23ffa726' rx='3'/%3E%3Crect x='110' y='50' width='40' height='50' fill='%23ffb74d' rx='3'/%3E%3Cpath d='M70,50 L70,30 Q70,25 75,25 L85,25 Q90,25 90,30 L90,50' fill='%23ff9500'/%3E%3Cpath d='M130,50 L130,30 Q130,25 135,25 L145,25 Q150,25 150,30 L150,50' fill='%23ffa726'/%3E%3Ccircle cx='70' cy='70' r='8' fill='%23333'/%3E%3Ccircle cx='130' cy='70' r='8' fill='%23333'/%3E%3Cpath d='M95,75 L105,75' stroke='%2300b894' stroke-width='3'/%3E%3C/svg%3E"
+              alt="Compare">
+          </div>
+        </div>
+        <p class="program-card-desc">Compare on the basis of rank, fees, etc.</p>
+        <div class="comparison-examples">
+          <div class="comparison-item">
+            <span class="college-badge">🏛️</span>
+            <span class="college-info">IIT Madras<br><small>BE/B.Tech</small></span>
+            <span class="vs-badge">VS</span>
+            <span class="college-badge">🏛️</span>
+            <span class="college-info">IIT Delhi<br><small>BE/B.Tech</small></span>
+          </div>
+          <div class="comparison-item">
+            <span class="college-badge">🏛️</span>
+            <span class="college-info">IIT Madras<br><small>BE/B.Tech</small></span>
+            <span class="vs-badge">VS</span>
+            <span class="college-badge">🏛️</span>
+            <span class="college-info">IIT Bombay<br><small>BE/B.Tech</small></span>
+          </div>
+        </div>
+        <a routerLink="/college-compare" class="program-card-link">Compare Colleges ›</a>
+      </div>
+
+      <!-- Exams Card -->
+      <div class="program-card">
+        <div class="program-card-header">
+          <h3>Exams</h3>
+          <div class="program-card-icon">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect x='60' y='40' width='80' height='90' fill='%23fff' stroke='%23ffa726' stroke-width='3' rx='3'/%3E%3Cline x1='75' y1='60' x2='125' y2='60' stroke='%23333' stroke-width='2'/%3E%3Cline x1='75' y1='75' x2='125' y2='75' stroke='%23333' stroke-width='2'/%3E%3Cline x1='75' y1='90' x2='110' y2='90' stroke='%23333' stroke-width='2'/%3E%3Cpath d='M150,60 L155,50 L165,45' fill='none' stroke='%23ff9500' stroke-width='2'/%3E%3Ccircle cx='165' cy='40' r='5' fill='%23ffd54f'/%3E%3C/svg%3E"
+              alt="Exams">
+          </div>
+        </div>
+        <p class="program-card-desc">Know more about your exams</p>
+        <div class="program-card-tags">
+          <span class="tag">B.Com</span>
+          <span class="tag">B.Sc</span>
+          <span class="tag">B.Sc (Nursing)</span>
+          <span class="tag">BA</span>
+        </div>
+        <div class="program-card-tags">
+          <span class="tag">BBA/BMS</span>
+          <span class="tag">BCA</span>
+          <span class="tag">BE/B.Tech</span>
+        </div>
+        <a routerLink="/entrance-exams" class="program-card-link">Check All Entrance Exams in India ›</a>
+      </div>
+
+      <!-- College Predictor Card -->
+      <div class="program-card">
+        <div class="program-card-header">
+          <h3>College Predictor</h3>
+          <div class="program-card-icon">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect x='75' y='80' width='50' height='50' fill='%23ffa726' rx='3'/%3E%3Crect x='85' y='60' width='30' height='20' fill='%23ffb74d'/%3E%3Cpolygon points='100,35 90,60 110,60' fill='%23333'/%3E%3Ccircle cx='100' cy='45' r='8' fill='%23ffe0b2'/%3E%3Cpath d='M95,52 Q100,57 105,52' fill='none' stroke='%23333' stroke-width='2'/%3E%3Crect x='140' y='70' width='35' height='25' fill='%23fff' stroke='%23ff9500' stroke-width='2' rx='2'/%3E%3Cline x1='147' y1='77' x2='167' y2='77' stroke='%23333' stroke-width='1'/%3E%3Cline x1='147' y1='83' x2='167' y2='83' stroke='%23333' stroke-width='1'/%3E%3Cline x1='147' y1='89' x2='160' y2='89' stroke='%23333' stroke-width='1'/%3E%3C/svg%3E"
+              alt="Predictor">
+          </div>
+        </div>
+        <p class="program-card-desc">Know your college admission chances</p>
+        <div class="program-card-links-list">
+          <a href="#" class="list-link">CUET</a>
+          <a href="#" class="list-link">NEET</a>
+        </div>
+        <div class="program-card-links-list">
+          <a href="#" class="list-link">AYUSH NEET Counselling</a>
+          <a href="#" class="list-link">JEE Advanced</a>
+        </div>
+        <a href="#" class="program-card-link">Find Where you may get Admission ›</a>
+      </div>
+
+      <!-- Course Finder Card -->
+      <div class="program-card">
+        <div class="program-card-header">
+          <h3>Course Finder</h3>
+          <div class="program-card-icon">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect x='60' y='50' width='70' height='80' fill='%23fff' stroke='%23ffa726' stroke-width='3' rx='3'/%3E%3Cline x1='75' y1='65' x2='115' y2='65' stroke='%23333' stroke-width='2'/%3E%3Cline x1='75' y1='80' x2='115' y2='80' stroke='%23333' stroke-width='2'/%3E%3Cline x1='75' y1='95' x2='105' y2='95' stroke='%23333' stroke-width='2'/%3E%3Cpolygon points='100,30 90,50 110,50' fill='%23333'/%3E%3Ccircle cx='145' cy='90' r='20' fill='%23ffd54f' opacity='0.3'/%3E%3Ccircle cx='145' cy='90' r='15' fill='none' stroke='%23ff9500' stroke-width='3'/%3E%3Cline x1='157' y1='102' x2='170' y2='115' stroke='%23ff9500' stroke-width='3'/%3E%3C/svg%3E"
+              alt="Course Finder">
+          </div>
+        </div>
+        <p class="program-card-desc">Discover top courses in Indian Colleges 2025</p>
+        <div class="program-card-tags">
+          <span class="tag">BE/B.Tech - 954</span>
+          <span class="tag">MBA/PGDM - 1109</span>
+        </div>
+        <div class="program-card-tags">
+          <span class="tag">ME/M.Tech - 1229</span>
+          <span class="tag">B.Sc - 1033</span>
+        </div>
+        <a href="#" class="program-card-link">Get Top Courses in Indian Colleges ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Top 10 Colleges Section -->
+<!-- Top 10 Colleges Section -->
+<section class="top-colleges-section">
+  <div class="container">
+    <h2 class="section-title">Top Colleges</h2>
+
+    <!-- Program Filter Pills -->
+    <div class="college-filters">
+      <button class="filter-pill" [class.active]="isFilterActive('ALL')" (click)="onFilterClick('ALL')">
+        ALL
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('BE/B.Tech')" (click)="onFilterClick('BE/B.Tech')">
+        BE/B.Tech
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('MBA/PGDM')" (click)="onFilterClick('MBA/PGDM')">
+        MBA/PGDM
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('MBBS')" (click)="onFilterClick('MBBS')">
+        MBBS
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('B.Sc')" (click)="onFilterClick('B.Sc')">
+        B.Sc
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('BA')" (click)="onFilterClick('BA')">
+        BA
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('B.Com')" (click)="onFilterClick('B.Com')">
+        B.Com
+      </button>
+      <button class="filter-pill" [class.active]="isFilterActive('BCA')" (click)="onFilterClick('BCA')">
+        BCA
+      </button>
+    </div>
+
+    <!-- Pagination Info -->
+    <div class="pagination-info">
+      <p>{{ getPaginationInfo() }}</p>
+    </div>
+
+    <!-- Colleges Table -->
+    <div class="college-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>College Name</th>
+            <th>Location</th>
+            <th>Ranking</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let college of paginatedColleges; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td><strong>{{ college.name }}</strong></td>
+            <td>{{ college.location }}</td>
+            <td>{{ college.rank }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-controls" *ngIf="totalPages > 1">
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === 1"
+        (click)="onPageChange(1)">
+        First
+      </button>
+      
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === 1"
+        (click)="onPageChange(currentPage - 1)">
+        Previous
+      </button>
+
+      <div class="pagination-numbers">
+        <button 
+          *ngFor="let page of getPageNumbers()"
+          class="pagination-number"
+          [class.active]="page === currentPage"
+          (click)="onPageChange(page)">
+          {{ page }}
+        </button>
+      </div>
+
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === totalPages"
+        (click)="onPageChange(currentPage + 1)">
+        Next
+      </button>
+
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === totalPages"
+        (click)="onPageChange(totalPages)">
+        Last
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<section class="cbse-section">
+  <!-- 🌟 CBSE Class 12 Section -->
+  <h2>CBSE Class 12 Resources</h2>
+
+  <div class="cbse-container">
+    <button class="cbse-btn">CBSE Class XII Board Exam</button>
+    <button class="cbse-btn">CBSE Class 12</button>
+    <button class="cbse-btn">CBSE Class 12th Results</button>
+    <button class="cbse-btn">CBSE Class 12th Previous Year Papers</button>
+    <button class="cbse-btn">CBSE Class 12th Syllabus</button>
+    <button class="cbse-btn">CBSE Class 12th Exam Dates</button>
+    <button class="cbse-btn">CBSE Class 12th Admit Card</button>
+    <button class="cbse-btn">NCERT Solutions Class 12th Physics</button>
+    <button class="cbse-btn">NCERT Solutions Class 12th Chemistry</button>
+    <button class="cbse-btn">NCERT Solutions Class 12th Biology</button>
+    <button class="cbse-btn">NCERT Solutions Class 12th Maths</button>
+    <button class="cbse-btn">CBSE Class 12th Notes</button>
+    <button class="cbse-btn">CBSE Class 12th Physics Notes</button>
+    <button class="cbse-btn">CBSE Class 12th Chemistry Notes</button>
+    <button class="cbse-btn">CBSE Class 12th Biology Notes</button>
+  </div>
+
+  <!-- 🌟 CBSE Class 10 Section -->
+  <h2 class="class10-heading">CBSE Class 10 Resources</h2>
+
+  <div class="cbse-container">
+    <button class="cbse-btn">CBSE Class X Board Exam</button>
+    <button class="cbse-btn">CBSE Class 10</button>
+    <button class="cbse-btn">CBSE Class 10th Result</button>
+    <button class="cbse-btn">CBSE Class 10 Previous Year Papers</button>
+    <button class="cbse-btn">CBSE Class 10th Syllabus</button>
+    <button class="cbse-btn">CBSE Class 10th Exam Dates</button>
+    <button class="cbse-btn">CBSE Class 10th Admit Card</button>
+    <button class="cbse-btn">NCERT Solutions Class 10th Maths</button>
+    <button class="cbse-btn">NCERT Solutions Class 10th Science</button>
+  </div>
+</section>
+
+<!-- Top Exams Section -->
+<section class="top-exams-section">
+  <div class="container">
+    <h2 class="section-title">Top Exams</h2>
+
+    <div class="exams-grid">
+      <!-- CUET Card -->
+      <div class="exam-card">
+        <div class="exam-header">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="CUET Logo" class="exam-logo" />
+          <span class="exam-mode">Offline Exam</span>
+        </div>
+        <h3>CUET</h3>
+        <p><strong>Participating Colleges:</strong> 538</p>
+        <p><strong>Exam Date:</strong> May 13, 2025</p>
+        <p><strong>Exam Level:</strong> National</p>
+        <div class="exam-links">
+          <a href="#">Application Process ›</a>
+          <a href="#">Exam Info ›</a>
+        </div>
+      </div>
+
+      <!-- NEET Card -->
+      <div class="exam-card">
+        <div class="exam-header">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="NEET Logo" class="exam-logo" />
+          <span class="exam-mode">Offline Exam</span>
+        </div>
+        <h3>NEET</h3>
+        <p><strong>Participating Colleges:</strong> 1369</p>
+        <p><strong>Exam Date:</strong> May 04, 2025</p>
+        <p><strong>Exam Level:</strong> National</p>
+        <div class="exam-links">
+          <a href="#">Application Process ›</a>
+          <a href="#">Exam Info ›</a>
+        </div>
+      </div>
+
+      <!-- JEE Main Card -->
+      <div class="exam-card">
+        <div class="exam-header">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="JEE Main Logo" class="exam-logo" />
+          <span class="exam-mode">Online Exam</span>
+        </div>
+        <h3>JEE Main</h3>
+        <p><strong>Participating Colleges:</strong> 2005</p>
+        <p><strong>Exam Date:</strong> January 22, 2026</p>
+        <p><strong>Exam Level:</strong> National</p>
+        <div class="exam-links">
+          <a href="#">Application Process ›</a>
+          <a href="#">Exam Info ›</a>
+        </div>
+      </div>
+
+      <!-- JEE Advanced Card -->
+      <div class="exam-card">
+        <div class="exam-header">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="JEE Advanced Logo" class="exam-logo" />
+          <span class="exam-mode">Online Exam</span>
+        </div>
+        <h3>JEE Advanced</h3>
+        <p><strong>Participating Colleges:</strong> 100</p>
+        <p><strong>Exam Date:</strong> May 26, 2026</p>
+        <p><strong>Exam Level:</strong> National</p>
+        <div class="exam-links">
+          <a href="#">Application Process ›</a>
+          <a href="#">Exam Info ›</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌟 Top Exam Section -->
+
+
+<!-- 🌟 Admission 2025 Section -->
+<section class="admission-section">
+  <h2>Admission 2025</h2>
+
+  <div class="admission-container">
+    <button class="admission-btn">B Ed Admission 2025 ➜</button>
+    <button class="admission-btn">MBA Admission 2025 ➜</button>
+    <button class="admission-btn">MBBS Admission 2025 ➜</button>
+    <button class="admission-btn">BA Admission 2025 ➜</button>
+    <button class="admission-btn">M Tech Admission 2025 ➜</button>
+    <button class="admission-btn">PhD Admission 2025 ➜</button>
+    <button class="admission-btn">LLB Admission 2025 ➜</button>
+    <button class="admission-btn">D El Ed Admission 2025 ➜</button>
+    <button class="admission-btn">BSc Admission 2025 ➜</button>
+    <button class="admission-btn">B Pharmacy Admission 2025 ➜</button>
+  </div>
+</section>
+
+<app-topcourses></app-topcourses>

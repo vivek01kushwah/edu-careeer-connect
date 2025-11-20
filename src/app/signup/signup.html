@@ -1,0 +1,168 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-wrapper" (click)="$event.stopPropagation()">
+    
+    <!-- Close Button (X) -->
+    <button class="modal-close-btn" (click)="onClose()" aria-label="Close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="signup-container">
+      <div class="signup-card">
+        
+        <!-- Back Button -->
+        <button type="button" class="back-btn" (click)="onClose()">
+          <span class="back-icon">←</span>
+          <span class="back-text">Back</span>
+        </button>
+
+        <div class="signup-header">
+          <h2>Create Account</h2>
+          <p>Sign up to get started with your account</p>
+        </div>
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+          <!-- Full Name with Floating Label -->
+          <div class="form-control-wrapper">
+            <input
+              type="text"
+              id="fullName"
+              class="form-control"
+              formControlName="fullName"
+              placeholder=" "
+              [class.error]="signupForm.get('fullName')?.invalid && signupForm.get('fullName')?.touched"
+            />
+            <label class="form-label" for="fullName">Full Name</label>
+            <span class="error-message" *ngIf="signupForm.get('fullName')?.invalid && signupForm.get('fullName')?.touched">
+              {{ getErrorMessage('fullName') }}
+            </span>
+          </div>
+
+          <!-- Email with Floating Label -->
+          <div class="form-control-wrapper">
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              formControlName="email"
+              placeholder=" "
+              [class.error]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched"
+            />
+            <label class="form-label" for="email">Email Address</label>
+            <span class="error-message" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+              {{ getErrorMessage('email') }}
+            </span>
+          </div>
+
+          <!-- Mobile Number with Floating Label -->
+          <div class="form-control-wrapper">
+            <input
+              type="tel"
+              id="mobile"
+              class="form-control"
+              formControlName="mobile"
+              placeholder=" "
+              maxlength="10"
+              [class.error]="signupForm.get('mobile')?.invalid && signupForm.get('mobile')?.touched"
+            />
+            <label class="form-label" for="mobile">Mobile Number</label>
+            <span class="error-message" *ngIf="signupForm.get('mobile')?.invalid && signupForm.get('mobile')?.touched">
+              {{ getErrorMessage('mobile') }}
+            </span>
+          </div>
+
+          <!-- Password with Floating Label -->
+          <div class="form-control-wrapper">
+            <div class="password-wrapper">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                class="form-control"
+                formControlName="password"
+                placeholder=" "
+                [class.error]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched"
+              />
+              <label class="form-label" for="password">Password</label>
+              <button type="button" class="toggle-password" (click)="togglePassword()">
+                {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <span class="error-message" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+              {{ getErrorMessage('password') }}
+            </span>
+          </div>
+
+          <!-- Confirm Password with Floating Label -->
+          <div class="form-control-wrapper">
+            <div class="password-wrapper">
+              <input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                id="confirmPassword"
+                class="form-control"
+                formControlName="confirmPassword"
+                placeholder=" "
+                [class.error]="(signupForm.get('confirmPassword')?.invalid || signupForm.hasError('passwordMismatch')) && signupForm.get('confirmPassword')?.touched"
+              />
+              <label class="form-label" for="confirmPassword">Confirm Password</label>
+              <button type="button" class="toggle-password" (click)="toggleConfirmPassword()">
+                {{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <span class="error-message" *ngIf="(signupForm.get('confirmPassword')?.invalid || signupForm.hasError('passwordMismatch')) && signupForm.get('confirmPassword')?.touched">
+              {{ getErrorMessage('confirmPassword') }}
+            </span>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="agreeToTerms" />
+              <span>I agree to the <a routerLink="/terms-conditions" class="terms-link" target="_blank">Terms and Conditions</a></span>
+            </label>
+            <span class="error-message" *ngIf="signupForm.get('agreeToTerms')?.invalid && signupForm.get('agreeToTerms')?.touched">
+              You must agree to the terms
+            </span>
+          </div>
+
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" class="submit-btn" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Create Account</span>
+            <span *ngIf="isLoading" class="loading-text">
+              Creating Account<span class="dots">
+                <span class="dot">.</span>
+                <span class="dot">.</span>
+                <span class="dot">.</span>
+              </span>
+            </span>
+          </button>
+        </form>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <!-- Social Buttons in One Row -->
+        <div class="social-signup">
+          <button type="button" class="social-btn google-btn" (click)="onSocialSignup('Google')">
+            <span class="icon"></span>
+            <span class="btn-text">Google</span>
+          </button>
+          <button type="button" class="social-btn github-btn" (click)="onSocialSignup('GitHub')">
+            <span class="icon"></span>
+            <span class="btn-text">GitHub</span>
+          </button>
+        </div>
+
+        <div class="login-link">
+          Already have an account? <a (click)="navigateToLogin()">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

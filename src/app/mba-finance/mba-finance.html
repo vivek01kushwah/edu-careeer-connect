@@ -1,0 +1,623 @@
+<div class="mba-container">
+  <div class="mba-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <div class="header-content">
+      <span class="icon">💰</span>
+      <h2>MBA in Finance</h2>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'overview'" 
+      (click)="setActiveTab('overview')">
+      Overview
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'colleges'" 
+      (click)="setActiveTab('colleges')">
+      Top Colleges
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'subjects'" 
+      (click)="setActiveTab('subjects')">
+      Core Subjects
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'careers'" 
+      (click)="setActiveTab('careers')">
+      Career Paths
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'industries'" 
+      (click)="setActiveTab('industries')">
+      Industries
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'skills'" 
+      (click)="setActiveTab('skills')">
+      Skills Required
+    </button>
+  </div>
+
+  <div class="mba-body">
+    <!-- Overview Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+      <h3 class="section-title">Course Overview</h3>
+      
+      <div class="overview-card">
+        <p class="overview-desc">
+          MBA in Finance is a two-year postgraduate program focused on financial management,
+          investment strategies, banking, and corporate finance. It equips students with analytical
+          and decision-making skills to manage finance-related operations in businesses.
+        </p>
+
+        <div class="overview-stats">
+          <div class="stat-item">
+            <span class="stat-label">Duration</span>
+            <span class="stat-value">2 Years (4 Semesters)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Eligibility</span>
+            <span class="stat-value">Graduate (50%+)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Avg. Package</span>
+            <span class="stat-value">₹8-25 LPA</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Top Recruiters</span>
+            <span class="stat-value">ICICI, HDFC, Deloitte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admission-timeline">
+        <h4>Admission Timeline</h4>
+        <div class="timeline-grid">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h5>Registration</h5>
+              <p>Register for entrance exams like CAT, XAT, CMAT, MAT</p>
+              <span class="timeline-date">July - September</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h5>Entrance Exam</h5>
+              <p>Appear for entrance examinations</p>
+              <span class="timeline-date">October - January</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h5>Application</h5>
+              <p>Apply to colleges based on exam scores</p>
+              <span class="timeline-date">January - March</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h5>Selection</h5>
+              <p>GD/PI rounds and final admission</p>
+              <span class="timeline-date">March - June</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Colleges Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'colleges'">
+      <h3 class="section-title">Top MBA Colleges for Finance in India</h3>
+      
+      <div class="colleges-grid">
+        <div class="college-card">
+          <h4>IIM Ahmedabad</h4>
+          <p class="location">📍 Ahmedabad, Gujarat</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Avg. Package:</span>
+              <span class="value">₹33 LPA</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">₹25-28 Lakhs</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Entrance Exam:</span>
+              <span class="value">CAT</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">🎯</span>
+            <span>Best for Investment Banking</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <h4>IIM Bangalore</h4>
+          <p class="location">📍 Bangalore, Karnataka</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Avg. Package:</span>
+              <span class="value">₹31 LPA</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">₹24-27 Lakhs</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Entrance Exam:</span>
+              <span class="value">CAT</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">🎯</span>
+            <span>Best for Corporate Finance</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <h4>XLRI Jamshedpur</h4>
+          <p class="location">📍 Jamshedpur, Jharkhand</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Avg. Package:</span>
+              <span class="value">₹30 LPA</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">₹27 Lakhs</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Entrance Exam:</span>
+              <span class="value">XAT</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">🎯</span>
+            <span>Best for Financial Analytics</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <h4>FMS Delhi</h4>
+          <p class="location">📍 New Delhi</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Avg. Package:</span>
+              <span class="value">₹28 LPA</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">₹2 Lakhs</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Entrance Exam:</span>
+              <span class="value">CAT</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">🎯</span>
+            <span>Best ROI College</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <h4>SP Jain Mumbai</h4>
+          <p class="location">📍 Mumbai, Maharashtra</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Avg. Package:</span>
+              <span class="value">₹26 LPA</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">₹18 Lakhs</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Entrance Exam:</span>
+              <span class="value">CAT/XAT</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">🎯</span>
+            <span>Best for Risk Management</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <h4>NMIMS Mumbai</h4>
+          <p class="location">📍 Mumbai, Maharashtra</p>
+          <div class="college-details">
+            <div class="detail-row">
+              <span class="label">Avg. Package:</span>
+              <span class="value">₹23 LPA</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Fees:</span>
+              <span class="value">₹21 Lakhs</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Entrance Exam:</span>
+              <span class="value">NMAT</span>
+            </div>
+          </div>
+          <div class="speciality-tag">
+            <span class="tag-icon">🎯</span>
+            <span>Best for Banking Sector</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Subjects Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'subjects'">
+      <h3 class="section-title">Core Subjects in MBA Finance</h3>
+      
+      <div class="subjects-grid">
+        <div class="subject-card">
+          <div class="subject-icon">📊</div>
+          <h4>Financial Management</h4>
+          <ul class="topics-list">
+            <li>Capital Budgeting</li>
+            <li>Working Capital Management</li>
+            <li>Financial Planning & Forecasting</li>
+            <li>Cost of Capital</li>
+          </ul>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">💹</div>
+          <h4>Investment Analysis</h4>
+          <ul class="topics-list">
+            <li>Portfolio Management</li>
+            <li>Security Analysis</li>
+            <li>Equity & Derivatives</li>
+            <li>Technical Analysis</li>
+          </ul>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">🏦</div>
+          <h4>Corporate Finance</h4>
+          <ul class="topics-list">
+            <li>Mergers & Acquisitions</li>
+            <li>Corporate Restructuring</li>
+            <li>Dividend Policy</li>
+            <li>Corporate Valuation</li>
+          </ul>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">⚠️</div>
+          <h4>Risk Management</h4>
+          <ul class="topics-list">
+            <li>Financial Risk Assessment</li>
+            <li>Credit Risk Management</li>
+            <li>Market Risk Analysis</li>
+            <li>Operational Risk</li>
+          </ul>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">🌍</div>
+          <h4>International Finance</h4>
+          <ul class="topics-list">
+            <li>Foreign Exchange Markets</li>
+            <li>International Trade Finance</li>
+            <li>Global Financial Systems</li>
+            <li>Currency Risk Management</li>
+          </ul>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">📈</div>
+          <h4>Financial Markets</h4>
+          <ul class="topics-list">
+            <li>Stock Market Operations</li>
+            <li>Bond Markets</li>
+            <li>Commodity Markets</li>
+            <li>Regulatory Framework</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Paths Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'careers'">
+      <h3 class="section-title">Career Opportunities After MBA Finance</h3>
+      
+      <div class="careers-grid">
+        <div class="career-card">
+          <div class="career-header">
+            <h4>Investment Banker</h4>
+            <span class="salary-badge">₹12-30 LPA</span>
+          </div>
+          <p class="career-desc">
+            Advise corporations on financial transactions, mergers, acquisitions, and capital raising.
+            Work with high-value deals and complex financial structures.
+          </p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag">Goldman Sachs</span>
+              <span class="company-tag">Morgan Stanley</span>
+              <span class="company-tag">JP Morgan</span>
+              <span class="company-tag">Citibank</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-card">
+          <div class="career-header">
+            <h4>Financial Analyst</h4>
+            <span class="salary-badge">₹8-18 LPA</span>
+          </div>
+          <p class="career-desc">
+            Analyze financial data, create reports, and provide recommendations for investment decisions.
+            Work with market trends and company performance metrics.
+          </p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag">McKinsey</span>
+              <span class="company-tag">Deloitte</span>
+              <span class="company-tag">EY</span>
+              <span class="company-tag">KPMG</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-card">
+          <div class="career-header">
+            <h4>Corporate Finance Manager</h4>
+            <span class="salary-badge">₹10-25 LPA</span>
+          </div>
+          <p class="career-desc">
+            Manage company finances, budgeting, financial planning, and strategic decision-making.
+            Handle capital structure and funding strategies.
+          </p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag">TCS</span>
+              <span class="company-tag">Infosys</span>
+              <span class="company-tag">Reliance</span>
+              <span class="company-tag">Tata Group</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-card">
+          <div class="career-header">
+            <h4>Portfolio Manager</h4>
+            <span class="salary-badge">₹15-35 LPA</span>
+          </div>
+          <p class="career-desc">
+            Manage investment portfolios for clients, make strategic investment decisions,
+            and maximize returns while managing risk.
+          </p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag">ICICI Prudential</span>
+              <span class="company-tag">HDFC AMC</span>
+              <span class="company-tag">SBI Mutual Fund</span>
+              <span class="company-tag">Axis AMC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-card">
+          <div class="career-header">
+            <h4>Risk Manager</h4>
+            <span class="salary-badge">₹10-22 LPA</span>
+          </div>
+          <p class="career-desc">
+            Identify, assess, and mitigate financial risks. Develop risk management strategies
+            and ensure compliance with regulatory requirements.
+          </p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag">HDFC Bank</span>
+              <span class="company-tag">ICICI Bank</span>
+              <span class="company-tag">Axis Bank</span>
+              <span class="company-tag">Kotak Mahindra</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-card">
+          <div class="career-header">
+            <h4>Wealth Manager</h4>
+            <span class="salary-badge">₹12-28 LPA</span>
+          </div>
+          <p class="career-desc">
+            Provide personalized financial advice to high-net-worth individuals.
+            Manage investments, estate planning, and financial goals.
+          </p>
+          <div class="companies">
+            <span class="companies-label">Top Recruiters:</span>
+            <div class="company-tags">
+              <span class="company-tag">Edelweiss</span>
+              <span class="company-tag">Motilal Oswal</span>
+              <span class="company-tag">Karvy</span>
+              <span class="company-tag">Angel One</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industries Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'industries'">
+      <h3 class="section-title">Industries Hiring MBA Finance Graduates</h3>
+      
+      <div class="industries-grid">
+        <div class="industry-card">
+          <div class="industry-icon">🏦</div>
+          <h4>Banking Sector</h4>
+          <p class="industry-desc">
+            Commercial banks, investment banks, and development banks offer diverse roles
+            in lending, treasury, and corporate banking.
+          </p>
+          <div class="opportunities-box">
+            <span class="opp-label">Key Opportunities:</span>
+            <p>Retail Banking, Corporate Banking, Investment Banking, Treasury Operations</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-icon">💼</div>
+          <h4>Consulting Firms</h4>
+          <p class="industry-desc">
+            Financial consulting firms provide advisory services on financial strategy,
+            M&A, and business transformation.
+          </p>
+          <div class="opportunities-box">
+            <span class="opp-label">Key Opportunities:</span>
+            <p>Financial Advisory, Strategy Consulting, M&A Advisory, Due Diligence</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-icon">📊</div>
+          <h4>Asset Management</h4>
+          <p class="industry-desc">
+            Mutual funds, hedge funds, and asset management companies manage investor
+            portfolios and provide wealth management services.
+          </p>
+          <div class="opportunities-box">
+            <span class="opp-label">Key Opportunities:</span>
+            <p>Fund Management, Research Analysis, Portfolio Strategy, Client Relations</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-icon">🏢</div>
+          <h4>Corporate Finance</h4>
+          <p class="industry-desc">
+            Large corporations across industries require finance professionals for
+            financial planning, analysis, and treasury management.
+          </p>
+          <div class="opportunities-box">
+            <span class="opp-label">Key Opportunities:</span>
+            <p>FP&A, Treasury Management, Tax Planning, Strategic Finance</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-icon">🛡️</div>
+          <h4>Insurance Sector</h4>
+          <p class="industry-desc">
+            Insurance companies need finance experts for underwriting, actuarial analysis,
+            and investment management of insurance funds.
+          </p>
+          <div class="opportunities-box">
+            <span class="opp-label">Key Opportunities:</span>
+            <p>Underwriting, Claims Management, Investment Analysis, Risk Assessment</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-icon">💳</div>
+          <h4>Fintech Companies</h4>
+          <p class="industry-desc">
+            Growing fintech sector offers innovative roles in digital banking,
+            payments, lending platforms, and financial technology.
+          </p>
+          <div class="opportunities-box">
+            <span class="opp-label">Key Opportunities:</span>
+            <p>Digital Lending, Payment Solutions, Financial Analytics, Product Strategy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'skills'">
+      <h3 class="section-title">Essential Skills for MBA Finance</h3>
+      
+      <div class="skills-grid">
+        <div class="skill-category">
+          <div class="category-header">
+            <h4>Technical Skills</h4>
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Financial Modeling</span>
+            <span class="skill-tag">Excel (Advanced)</span>
+            <span class="skill-tag">Data Analysis</span>
+            <span class="skill-tag">Accounting Principles</span>
+            <span class="skill-tag">Valuation Methods</span>
+            <span class="skill-tag">Bloomberg Terminal</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="category-header">
+            <h4>Analytical Skills</h4>
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Quantitative Analysis</span>
+            <span class="skill-tag">Risk Assessment</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Critical Thinking</span>
+            <span class="skill-tag">Market Research</span>
+            <span class="skill-tag">Statistical Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="category-header">
+            <h4>Soft Skills</h4>
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Leadership</span>
+            <span class="skill-tag">Teamwork</span>
+            <span class="skill-tag">Presentation Skills</span>
+            <span class="skill-tag">Time Management</span>
+            <span class="skill-tag">Negotiation</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="category-header">
+            <h4>Industry Knowledge</h4>
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Market Dynamics</span>
+            <span class="skill-tag">Regulatory Framework</span>
+            <span class="skill-tag">Economic Principles</span>
+            <span class="skill-tag">Banking Operations</span>
+            <span class="skill-tag">Investment Strategies</span>
+            <span class="skill-tag">Corporate Finance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <h3>Ready to Start Your Finance Career?</h3>
+        <p>Explore admission opportunities at top MBA colleges and kickstart your journey!</p>
+        <button class="cta-btn">Explore Colleges</button>
+      </div>
+    </div>
+  </div>
+</div>

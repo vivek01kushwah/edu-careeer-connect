@@ -1,0 +1,33 @@
+<div class="mbbs-container">
+
+  <div class="mbbs-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <h2>Top MBBS Colleges in India</h2>
+  </div>
+
+  <div class="mbbs-body">
+    <h3 class="section-title">Top MBBS Colleges in India</h3>
+
+    <div class="mbbs-list">
+      <div class="mbbs-card" *ngFor="let college of topMBBSColleges">
+
+        <div class="mbbs-rank">#{{ college.rank }}</div>
+
+        <div class="mbbs-info">
+          <h3>{{ college.name }}</h3>
+          <p class="location">📍 {{ college.location }}</p>
+
+          <span class="type-badge" [ngClass]="college.type.toLowerCase()">
+            {{ college.type }}
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

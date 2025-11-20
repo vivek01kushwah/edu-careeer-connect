@@ -1,0 +1,144 @@
+/* FULL PAGE CONTAINER */
+.mbbs-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.mbbs-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 30px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.mbbs-header h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  color: white;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateX(-2px);
+}
+
+/* PAGE BODY */
+.mbbs-body {
+  padding: 24px 16px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* LIST */
+.mbbs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* MBBS CARD */
+.mbbs-card {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #e6e6e6;
+  background: white;
+  transition: all 0.3s;
+}
+
+.mbbs-card:hover {
+  border-color: #e74c3c;
+  box-shadow: 0 4px 16px rgba(231,76,60,0.25);
+  transform: translateY(-2px);
+}
+
+/* RANK */
+.mbbs-rank {
+  font-size: 34px;
+  font-weight: 800;
+  color: #e74c3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TEXT INFO */
+.mbbs-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.location {
+  margin: 0 0 10px 0;
+  color: #666;
+  font-size: 15px;
+}
+
+/* BADGES */
+.type-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  width: fit-content;
+}
+
+.type-badge.government {
+  background: #27ae60;
+}
+
+.type-badge.private {
+  background: #2980b9;
+}
+
+/* RESPONSIVE STYLING */
+@media(max-width: 768px) {
+  .mbbs-header {
+    padding: 20px;
+  }
+
+  .mbbs-header h2 {
+    font-size: 22px;
+  }
+
+  .mbbs-card {
+    grid-template-columns: 70px 1fr;
+    padding: 16px;
+  }
+
+  .mbbs-rank {
+    font-size: 26px;
+  }
+}

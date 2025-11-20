@@ -1,0 +1,108 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <!-- CLOSE BUTTON -->
+    <button class="modal-close-btn" (click)="onClose()" aria-label="Close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+
+<!-- contact.component.html -->
+<div class="contact-container">
+  <div class="contact-card">
+    <h2>Contact Us</h2>
+    <p class="subtitle">We'd love to hear from you. Send us a message!</p>
+
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      <!-- Name Field -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          id="name" 
+          formControlName="name"
+          class="form-input"
+          [class.has-value]="contactForm.get('name')?.value"
+          [class.invalid]="submitted && f['name'].errors"
+        />
+        <label for="name" class="form-label">Full Name *</label>
+        <div class="error-message" *ngIf="submitted && f['name'].errors">
+          <span *ngIf="f['name'].errors['required']">Name is required</span>
+          <span *ngIf="f['name'].errors['minlength']">Name must be at least 2 characters</span>
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email"
+          class="form-input"
+          [class.has-value]="contactForm.get('email')?.value"
+          [class.invalid]="submitted && f['email'].errors"
+        />
+        <label for="email" class="form-label">Email Address *</label>
+        <div class="error-message" *ngIf="submitted && f['email'].errors">
+          <span *ngIf="f['email'].errors['required']">Email is required</span>
+          <span *ngIf="f['email'].errors['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <!-- Phone Field -->
+      <div class="form-group">
+        <input 
+          type="tel" 
+          id="phone" 
+          formControlName="phone"
+          class="form-input"
+          [class.has-value]="contactForm.get('phone')?.value"
+          [class.invalid]="submitted && f['phone'].errors"
+        />
+        <label for="phone" class="form-label">Phone Number</label>
+        <div class="error-message" *ngIf="submitted && f['phone'].errors">
+          <span *ngIf="f['phone'].errors['pattern']">Please enter a valid 10-digit phone number</span>
+        </div>
+      </div>
+
+      <!-- Subject Field -->
+      <div class="form-group">
+        <input 
+          type="text" 
+          id="subject" 
+          formControlName="subject"
+          class="form-input"
+          [class.has-value]="contactForm.get('subject')?.value"
+          [class.invalid]="submitted && f['subject'].errors"
+        />
+        <label for="subject" class="form-label">Subject *</label>
+        <div class="error-message" *ngIf="submitted && f['subject'].errors">
+          <span *ngIf="f['subject'].errors['required']">Subject is required</span>
+        </div>
+      </div>
+
+      <!-- Message Field -->
+      <div class="form-group">
+        <textarea 
+          id="message" 
+          formControlName="message"
+          class="form-input"
+          rows="5"
+          [class.has-value]="contactForm.get('message')?.value"
+          [class.invalid]="submitted && f['message'].errors"
+        ></textarea>
+        <label for="message" class="form-label">Message *</label>
+        <div class="error-message" *ngIf="submitted && f['message'].errors">
+          <span *ngIf="f['message'].errors['required']">Message is required</span>
+          <span *ngIf="f['message'].errors['minlength']">Message must be at least 10 characters</span>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </div>
+</div>
+</div>
+</div>

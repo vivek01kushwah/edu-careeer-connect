@@ -1,0 +1,125 @@
+<div class="usa-container">
+  <div class="usa-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>Study in USA</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn" [class.active]="activeTab === 'overview'" (click)="setActiveTab('overview')">Overview</button>
+    <button class="tab-btn" [class.active]="activeTab === 'universities'" (click)="setActiveTab('universities')">Top Universities</button>
+    <button class="tab-btn" [class.active]="activeTab === 'courses'" (click)="setActiveTab('courses')">Popular Courses</button>
+    <button class="tab-btn" [class.active]="activeTab === 'requirements'" (click)="setActiveTab('requirements')">Requirements</button>
+    <button class="tab-btn" [class.active]="activeTab === 'benefits'" (click)="setActiveTab('benefits')">Benefits</button>
+  </div>
+
+  <div class="usa-body">
+
+    <!-- Overview Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+      <div class="overview-section">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+
+        <p class="overview-text">{{ usaInfo.overview }}</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Universities</h3>
+            <p>4,000+</p>
+          </div>
+          <div class="stat-card">
+            <h3>Indian Students</h3>
+            <p>200,000+</p>
+          </div>
+          <div class="stat-card">
+            <h3>Avg. Tuition</h3>
+            <p>$30K - $60K/yr</p>
+          </div>
+          <div class="stat-card">
+            <h3>Work Rights</h3>
+            <p>OPT 1–3 Years</p>
+          </div>
+        </div>
+
+        <div class="cost-section">
+          <h3>Estimated Annual Costs</h3>
+          <div class="cost-breakdown">
+            <div class="cost-item">
+              <span class="cost-label">Tuition Fees</span>
+              <span class="cost-value">{{ usaInfo.costs.tuition }}</span>
+            </div>
+            <div class="cost-item">
+              <span class="cost-label">Living Expenses</span>
+              <span class="cost-value">{{ usaInfo.costs.living }}</span>
+            </div>
+            <div class="cost-item total">
+              <span class="cost-label">Total Annual Cost</span>
+              <span class="cost-value">{{ usaInfo.costs.total }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Universities Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'universities'">
+      <h3 class="section-title">Top Universities in USA</h3>
+      <div class="university-list">
+        <div class="university-card" *ngFor="let uni of usaInfo.topUniversities">
+          <div class="uni-rank">#{{ uni.rank }}</div>
+          <div class="uni-info">
+            <h4>{{ uni.name }}</h4>
+            <p class="location">📍 {{ uni.location }}</p>
+            <span class="type-badge">{{ uni.type }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'courses'">
+      <h3 class="section-title">Popular Courses</h3>
+      <div class="courses-grid">
+        <div class="course-card" *ngFor="let course of usaInfo.popularCourses">
+          <div class="course-icon">🎓</div>
+          <p>{{ course }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Requirements Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'requirements'">
+      <h3 class="section-title">Admission Requirements</h3>
+      <div class="requirements-grid">
+        <div class="requirement-card" *ngFor="let req of usaInfo.requirements">
+          <div class="req-icon">{{ req.icon }}</div>
+          <div class="req-content">
+            <h4>{{ req.title }}</h4>
+            <p>{{ req.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'benefits'">
+      <h3 class="section-title">Why Study in USA?</h3>
+      <div class="benefits-list">
+        <div class="benefit-item" *ngFor="let benefit of usaInfo.benefits">
+          <div class="benefit-icon">✓</div>
+          <p>{{ benefit }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

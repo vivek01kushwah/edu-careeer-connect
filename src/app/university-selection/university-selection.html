@@ -1,0 +1,201 @@
+<div class="university-page">
+
+  <!-- PAGE HEADER -->
+  <div class="uni-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+           viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" 
+              d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>University Selection</h2>
+  </div>
+
+  <!-- FULL PAGE CONTAINER -->
+  <div class="university-container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">University Selection</h1>
+        <p class="hero-subtitle">Find Your Perfect University Match</p>
+        <div class="hero-description">
+          Choosing the right university is one of the most important decisions of your life. 
+          Our expert counselors and AI-powered platform help you discover universities 
+          that align with your goals, profile, and aspirations.
+        </div>
+
+        <div class="hero-cta">
+          <button class="cta-primary" (click)="scrollToSection('universities')">
+            Browse Universities
+          </button>
+          <button class="cta-secondary" (click)="scrollToSection('process')">
+            Our Process
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="floating-element element-1">🎓</div>
+        <div class="floating-element element-2">🌍</div>
+        <div class="floating-element element-3">📚</div>
+        <div class="floating-element element-4">🏛️</div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+      <div class="section-header">
+        <h2 class="section-title">How We Help You Choose</h2>
+        <p class="section-subtitle">Comprehensive support during your university journey</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of services">
+          <div class="service-icon">{{ service.icon }}</div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-description">{{ service.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTRIES SECTION -->
+    <section class="countries-section">
+      <div class="section-header">
+        <h2 class="section-title">Study Destinations</h2>
+        <p class="section-subtitle">Explore top study destinations around the world</p>
+      </div>
+
+      <div class="countries-grid">
+        <div class="country-card" *ngFor="let country of countries">
+          <div class="country-flag">{{ country.flag }}</div>
+          <h3 class="country-name">{{ country.name }}</h3>
+
+          <div class="country-info">
+            <div class="info-item">
+              <span class="info-label">Universities:</span>
+              <span class="info-value">{{ country.universities }}+</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Avg. Tuition:</span>
+              <span class="info-value">{{ country.avgTuition }}</span>
+            </div>
+          </div>
+
+          <div class="country-programs">
+            <span class="program-tag"
+                  *ngFor="let program of country.popularPrograms.slice(0, 3)">
+              {{ program }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="process-section" id="process">
+      <div class="section-header">
+        <h2 class="section-title">Our Selection Process</h2>
+        <p class="section-subtitle">Our proven 5-step methodology</p>
+      </div>
+
+      <div class="steps-container">
+        <div class="step-card" *ngFor="let step of steps; let i = index">
+          <div class="step-number">{{ step.number }}</div>
+          <div class="step-icon">{{ step.icon }}</div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER SECTION -->
+    <section class="filter-section" id="universities">
+      <div class="section-header">
+        <h2 class="section-title">Featured Universities</h2>
+        <p class="section-subtitle">Browse partner universities by country</p>
+      </div>
+
+      <div class="country-filters">
+        <button class="filter-btn"
+                [class.active]="selectedCountry === 'All'"
+                (click)="filterByCountry('All')">
+          <span class="filter-icon">🌍</span>
+          <span class="filter-name">All Countries</span>
+        </button>
+
+        <button class="filter-btn"
+                *ngFor="let country of countries"
+                [class.active]="selectedCountry === country.name"
+                (click)="filterByCountry(country.name)">
+          <span class="filter-icon">{{ country.flag }}</span>
+          <span class="filter-name">{{ country.name }}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- UNIVERSITIES GRID -->
+    <section class="universities-section">
+      <div class="universities-grid">
+        <div class="university-card"
+             *ngFor="let university of getFilteredUniversities()">
+          <div class="university-header">
+            <div class="university-image">{{ university.image }}</div>
+            <div class="university-badge">{{ university.ranking }}</div>
+          </div>
+
+          <div class="university-info">
+            <h3 class="university-name">{{ university.name }}</h3>
+
+            <p class="university-location">
+              {{ university.location }}, {{ university.country }}
+            </p>
+
+            <div class="university-meta">
+              <span class="meta-badge type">{{ university.type }}</span>
+              <span class="meta-badge tuition">{{ university.tuitionRange }}</span>
+            </div>
+
+            <div class="university-stats">
+              <div class="stat-item">
+                <span class="stat-label">Acceptance</span>
+                <span class="stat-value">{{ university.acceptanceRate }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Students</span>
+                <span class="stat-value">{{ university.studentCount }}</span>
+              </div>
+            </div>
+
+            <div class="university-programs">
+              <span class="program-chip" 
+                    *ngFor="let program of university.programs.slice(0, 3)">
+                {{ program }}
+              </span>
+            </div>
+
+            <button class="learn-more-btn">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Find Your Dream University?</h2>
+        <p class="cta-description">Book a free consultation with our expert counselors</p>
+
+        <div class="cta-buttons">
+          <button class="btn-primary">Book Free Consultation</button>
+          <button class="btn-secondary">Download University Guide</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</div>

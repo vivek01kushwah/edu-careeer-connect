@@ -1,0 +1,120 @@
+<header class="header">
+    <div class="header-container">
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html" class="logo-text">EduCareer</a>
+        </div>
+
+        <!-- Hamburger Menu for Mobile -->
+        <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+            <span [class.active]="isMenuOpen">☰</span>
+        </button>
+
+        <!-- Navigation -->
+        <nav class="nav-menu" [class.active]="isMenuOpen">
+            <ul>
+                <li>
+                    <a href="#" (click)="toggleDropdown($event, 0)">MBA</a>
+                    <div class="dropdown-menu" [class.active]="activeDropdown === 0">
+                        <ul>
+                            <li><a routerLink="/top-mba-college">Top MBA Colleges</a></li>
+                            <li><a routerLink="/mba-marketing">MBA in Marketing</a></li>
+                            <li><a routerLink="/mba-finance">MBA in Finance</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#" (click)="toggleDropdown($event, 1)">ENGINEERING</a>
+                    <div class="dropdown-menu" [class.active]="activeDropdown === 1">
+                        <ul>
+                            <li><a routerLink="top-iits">Top IITs</a></li>
+                            <li><a routerLink="top-nit">Top NITs</a></li>
+                            <li><a routerLink="/computer-science">Computer Science</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#" (click)="toggleDropdown($event, 2)">MEDICAL</a>
+                    <div class="dropdown-menu" [class.active]="activeDropdown === 2">
+                        <ul>
+                            <li><a routerLink="/top-mbbs">Top MBBS Colleges</a></li>
+                            <li><a routerLink="/pharmacy">Pharmacy</a></li>
+                            <li><a routerLink="/nursing">Nursing</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#" (click)="toggleDropdown($event, 3)">STUDY ABROAD</a>
+                    <div class="dropdown-menu" [class.active]="activeDropdown === 3">
+                        <ul>
+                            <li><a routerLink="/study-usa">USA</a></li>
+                            <li><a routerLink="/study-uk">UK</a></li>
+                            <li><a routerLink="/study-canada">Canada</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#" (click)="toggleDropdown($event, 4)">COUNSELLING</a>
+                    <div class="dropdown-menu" [class.active]="activeDropdown === 4">
+                        <ul>
+                            <li><a routerLink="/career-guidance">Career Guidance</a></li>
+                            <li><a routerLink="/college-counselling">College Counselling</a></li>
+                            <li><a routerLink="/study-abroad-help">Study Abroad Help</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Explore Dropdown -->
+                <li class="explore-item">
+                    <a href="#" (click)="toggleExplore($event)" class="explore-link">
+                        <span class="explore-icon">⋮⋮⋮</span>
+                        EXPLORE
+                    </a>
+                    <div class="explore-mega-menu" [class.active]="isExploreOpen">
+                        <div class="explore-container">
+                            <div class="explore-column" *ngFor="let section of exploreItems">
+                                <h4 class="explore-section-title">{{ section.section }}</h4>
+                                <ul>
+                                    <li *ngFor="let item of section.items">
+                                        <a [href]="item.link" (click)="handleExploreClick($event, item.link)">
+                                            <span class="item-icon">{{ item.icon }}</span>
+                                            <span class="item-label">{{ item.label }}</span>
+                                            <span class="item-badge" *ngIf="item.badge">{{ item.badge }}</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Auth Buttons -->
+        <div class="auth-buttons">
+            <a routerLink="/login" class="login-btn">Login</a>
+            <a routerLink="/signup" class="signup-btn">Sign Up</a>
+        </div>
+    </div>
+</header>
+
+<!-- Modal Components -->
+<!-- <app-top-mba-college *ngIf="showTopMBACollege" (close)="closeTopMBACollege()"></app-top-mba-college> -->
+<!-- <app-top-iits *ngIf="showTopIITs" (close)="closeTopIITs()"></app-top-iits>
+<app-top-nits *ngIf="showTopNITs" (close)="closeTopNITs()"></app-top-nits>
+<app-computer-science *ngIf="showComputerScience" (close)="closeComputerScience()"></app-computer-science> -->
+<!-- <app-top-mbbs *ngIf="showTopMBBS" (close)="closeTopMBBS()"></app-top-mbbs>
+<app-pharmacy *ngIf="showPharmacy" (close)="closePharmacy()"></app-pharmacy>
+<app-nursing *ngIf="showNursing" (close)="closeNursing()"></app-nursing> -->
+<!-- <app-study-usa *ngIf="showStudyUSA" (close)="closeStudyUSA()"></app-study-usa>
+<app-study-uk *ngIf="showStudyUK" (close)="closeStudyUK()"></app-study-uk>
+<app-study-canada *ngIf="showStudyCanada" (close)="closeStudyCanada()"></app-study-canada> -->
+<!-- <app-college-counselling *ngIf="showCollegeCounselling" (close)="closeCollegeCounselling()"></app-college-counselling>
+<app-study-abroad-help *ngIf="showStudyAbroadHelp" (close)="closeStudyAbroadHelp()"></app-study-abroad-help>
+<app-career-guidance *ngIf="showCareerGuidance" (close)="closeCareerGuidance()"></app-career-guidance> -->
+<!-- <app-mba-marketing *ngIf="showMBAMarketing" (close)="closeMBAMarketing()"></app-mba-marketing> -->
+<!-- <app-mba-finance *ngIf="showMBAFinance" (closeModal)="closeMBAFinance()"></app-mba-finance> -->

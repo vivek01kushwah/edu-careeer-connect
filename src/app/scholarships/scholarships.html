@@ -1,0 +1,196 @@
+<div class="scholarships-page">
+
+  <!-- PAGE HEADER -->
+  <div class="scholarships-header">
+    <button class="back-btn" (click)="onClose()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <h2>Scholarships to Study Abroad</h2>
+      <p class="header-subtitle">Find & apply for the best international scholarships</p>
+    </div>
+  </div>
+
+  <!-- MAIN WRAPPER -->
+  <div class="scholarships-wrapper">
+
+    <!-- Search & Filters -->
+    <div class="header-section">
+
+      <div class="header-content">
+
+        <!-- Title + Subtitle -->
+        <h1>Find Scholarships Easily</h1>
+        <p class="subtitle">Search, filter and apply to scholarships that fit your profile.</p>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <input type="text"
+                 [(ngModel)]="searchQuery"
+                 (ngModelChange)="applyFilters()"
+                 placeholder="Search scholarships by name, provider or keywords..."
+                 class="search-input">
+
+          <button class="search-btn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Toggle Filters -->
+        <button class="filter-toggle-btn" (click)="toggleFilters()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+          </svg>
+
+          {{ showFilters ? 'Hide Filters' : 'Show Filters' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTERS SECTION -->
+    <div class="filters-section" [class.show]="showFilters">
+      <div class="filters-container">
+
+        <!-- Country -->
+        <div class="filter-group">
+          <div class="floating-label-wrapper">
+            <select [(ngModel)]="selectedCountry" (ngModelChange)="applyFilters()" id="country-select"
+                    [class.has-value]="selectedCountry">
+              <option value="" disabled hidden></option>
+              <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+            </select>
+            <label for="country-select">Country</label>
+          </div>
+        </div>
+
+        <!-- Level -->
+        <div class="filter-group">
+          <div class="floating-label-wrapper">
+            <select [(ngModel)]="selectedLevel" (ngModelChange)="applyFilters()" id="level-select"
+                    [class.has-value]="selectedLevel">
+              <option value="" disabled hidden></option>
+              <option *ngFor="let level of levels" [value]="level">{{ level }}</option>
+            </select>
+            <label for="level-select">Level</label>
+          </div>
+        </div>
+
+        <!-- Field -->
+        <div class="filter-group">
+          <div class="floating-label-wrapper">
+            <select [(ngModel)]="selectedField" (ngModelChange)="applyFilters()" id="field-select"
+                    [class.has-value]="selectedField">
+              <option value="" disabled hidden></option>
+              <option *ngFor="let field of fields" [value]="field">{{ field }}</option>
+            </select>
+            <label for="field-select">Field of Study</label>
+          </div>
+        </div>
+
+        <!-- Type -->
+        <div class="filter-group">
+          <div class="floating-label-wrapper">
+            <select [(ngModel)]="selectedType" (ngModelChange)="applyFilters()" id="type-select"
+                    [class.has-value]="selectedType">
+              <option value="" disabled hidden></option>
+              <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+            </select>
+            <label for="type-select">Type</label>
+          </div>
+        </div>
+
+        <button class="reset-btn" (click)="resetFilters()">Reset All</button>
+
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-section">
+
+      <!-- Header -->
+      <div class="results-header">
+        <h2>{{ filteredScholarships.length }} Scholarships Found</h2>
+      </div>
+
+      <!-- GRID -->
+      <div class="scholarships-grid">
+
+        <div class="scholarship-card" *ngFor="let scholarship of filteredScholarships">
+
+          <!-- Title -->
+          <div class="card-header">
+            <div class="card-title-section">
+              <h3>{{ scholarship.name }}</h3>
+              <p class="provider">{{ scholarship.provider }}</p>
+            </div>
+
+            <div class="deadline-badge" [class]="getDeadlineStatus(scholarship.deadline)">
+              {{ formatDeadline(scholarship.deadline) }}
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="card-content">
+            <p class="description">{{ scholarship.description }}</p>
+
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-label">Amount:</span>
+                <span class="detail-value amount">{{ scholarship.amount }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Country:</span>
+                <span class="detail-value">{{ scholarship.country }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Level:</span>
+                <span class="detail-value">{{ scholarship.level }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Field:</span>
+                <span class="detail-value">{{ scholarship.field }}</span>
+              </div>
+            </div>
+
+            <div class="eligibility-section">
+              <h4>Eligibility:</h4>
+              <ul class="eligibility-list">
+                <li *ngFor="let item of scholarship.eligibility">{{ item }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="card-footer">
+            <button class="btn-primary">Apply Now</button>
+            <button class="btn-secondary">Learn More</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results" *ngIf="filteredScholarships.length === 0">
+        <svg width="64" height="64" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <h3>No scholarships found</h3>
+        <p>Try adjusting your filters or search</p>
+        <button class="btn-primary" (click)="resetFilters()">Reset Filters</button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

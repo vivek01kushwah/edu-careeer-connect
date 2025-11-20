@@ -1,0 +1,273 @@
+<div class="test-preparation-page">
+
+  <!-- PAGE HEADER -->
+  <div class="test-prep-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+           viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" 
+              d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>Test Preparation</h2>
+  </div>
+
+  <!-- FULL PAGE CONTAINER -->
+  <div class="test-prep-container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Test Preparation</h1>
+        <p class="hero-subtitle">Excel in Your Exams with Expert Guidance</p>
+        <div class="hero-description">
+          Prepare for your dream exam with our comprehensive test preparation programs. We offer specialized coaching 
+          for IELTS, TOEFL, GRE, GMAT, SAT, ACT, PTE, and Duolingo English Test with experienced trainers, proven 
+          strategies, and extensive practice materials.
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="floating-element element-1">📚</div>
+        <div class="floating-element element-2">🎓</div>
+        <div class="floating-element element-3">✍️</div>
+        <div class="floating-element element-4">🏆</div>
+      </div>
+    </section>
+
+    <!-- AVAILABLE TESTS SECTION -->
+    <section class="tests-section">
+      <div class="section-header">
+        <h2 class="section-title">Choose Your Test</h2>
+        <p class="section-subtitle">Select the exam you want to prepare for</p>
+      </div>
+
+      <div class="tests-grid">
+        <div class="test-card" *ngFor="let test of tests" 
+             [class.selected]="formData.selectedTest === test.value"
+             (click)="onTestSelect(test.value)">
+          <div class="test-icon">{{ test.icon }}</div>
+          <h4>{{ test.name }}</h4>
+          <p class="test-full-name">{{ test.fullName }}</p>
+          <p class="test-description">{{ test.description }}</p>
+          <div class="test-details">
+            <span><i class="fas fa-clock"></i> {{ test.duration }}</span>
+            <span><i class="fas fa-chart-line"></i> {{ test.scoreRange }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED TEST DETAILS -->
+    <section class="test-details-section" *ngIf="selectedTestDetails">
+      <div class="test-details-content">
+        <div class="section-header">
+          <h2 class="section-title">{{ selectedTestDetails.name }} - Test Structure</h2>
+          <p class="section-subtitle">Key sections you'll master in this exam</p>
+        </div>
+
+        <div class="sections-list">
+          <div class="section-item" *ngFor="let section of selectedTestDetails.sections">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ section }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose Our Test Preparation?</h2>
+        <p class="section-subtitle">Comprehensive support for your exam success</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h4>{{ feature.title }}</h4>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUCCESS STORIES -->
+    <section class="success-section">
+      <div class="success-content">
+        <div class="section-header">
+          <h2 class="section-title">Success Stories</h2>
+          <p class="section-subtitle">Real results from real students</p>
+        </div>
+
+        <div class="success-grid">
+          <div class="success-card" *ngFor="let story of successStories">
+            <div class="student-avatar">{{ story.image }}</div>
+            <div class="success-card-content">
+              <h4>{{ story.name }}</h4>
+              <div class="score-badge">
+                <span class="test-name">{{ story.test }}</span>
+                <span class="score">{{ story.score }}</span>
+              </div>
+              <p class="testimonial">"{{ story.testimonial }}"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENROLLMENT FORM -->
+    <section class="form-section">
+      <div class="form-content">
+        <div class="section-header">
+          <h2 class="section-title">Enroll Now</h2>
+          <p class="form-subtitle">Start your journey to success. Fill out the form below and our team will contact you.</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" *ngIf="showSuccessMessage">
+          <i class="fas fa-check-circle"></i>
+          <p>Thank you! Your enrollment request has been submitted successfully. We'll contact you soon.</p>
+        </div>
+
+        <form class="preparation-form" (ngSubmit)="onSubmit()" *ngIf="!showSuccessMessage">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name <span class="required">*</span></label>
+              <input 
+                type="text" 
+                id="name" 
+                [(ngModel)]="formData.name" 
+                name="name" 
+                placeholder="Enter your full name" 
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input 
+                type="email" 
+                id="email" 
+                [(ngModel)]="formData.email" 
+                name="email" 
+                placeholder="Enter your email" 
+                required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input 
+                type="tel" 
+                id="phone" 
+                [(ngModel)]="formData.phone" 
+                name="phone" 
+                placeholder="Enter your phone number" 
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="selectedTest">Select Test <span class="required">*</span></label>
+              <select id="selectedTest" [(ngModel)]="formData.selectedTest" name="selectedTest" required>
+                <option value="">Choose your test</option>
+                <option *ngFor="let test of tests" [value]="test.value">{{ test.name }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="currentLevel">Current Level</label>
+              <select id="currentLevel" [(ngModel)]="formData.currentLevel" name="currentLevel">
+                <option value="">Select your current level</option>
+                <option *ngFor="let level of currentLevels" [value]="level">{{ level }}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="targetScore">Target Score</label>
+              <input 
+                type="text" 
+                id="targetScore" 
+                [(ngModel)]="formData.targetScore" 
+                name="targetScore" 
+                placeholder="e.g., 7.5 bands, 320, etc.">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="preferredMode">Preferred Mode</label>
+              <select id="preferredMode" [(ngModel)]="formData.preferredMode" name="preferredMode">
+                <option value="">Select learning mode</option>
+                <option *ngFor="let mode of preparationModes" [value]="mode">{{ mode }}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="startDate">Preferred Start Date</label>
+              <input 
+                type="date" 
+                id="startDate" 
+                [(ngModel)]="formData.startDate" 
+                name="startDate">
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="message">Additional Information</label>
+            <textarea 
+              id="message" 
+              [(ngModel)]="formData.message" 
+              name="message" 
+              rows="3" 
+              placeholder="Any specific requirements or questions..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="onClose()">Cancel</button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-check"></i> Enroll Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+    <section class="contact-section">
+      <div class="contact-content">
+        <div class="section-header">
+          <h2 class="section-title" style="color: white;">Get in Touch</h2>
+          <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Have questions? We're here to help</p>
+        </div>
+
+        <div class="contact-info">
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong>Call Us</strong>
+              <span>+1 (555) 123-4567</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email Us</strong>
+              <span>testprep@educarrier.com</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Visit Us</strong>
+              <span>123 Education Street, Suite 100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</div>

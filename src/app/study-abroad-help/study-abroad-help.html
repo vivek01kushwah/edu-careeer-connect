@@ -1,0 +1,131 @@
+<div class="abroad-page">
+
+  <!-- HEADER -->
+  <div class="abroad-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+           viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <h2>Study Abroad Help</h2>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'overview'"
+            (click)="setActiveTab('overview')">Overview</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'services'"
+            (click)="setActiveTab('services')">Our Services</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'countries'"
+            (click)="setActiveTab('countries')">Popular Countries</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'timeline'"
+            (click)="setActiveTab('timeline')">Timeline</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'benefits'"
+            (click)="setActiveTab('benefits')">Benefits</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="abroad-body">
+
+    <!-- OVERVIEW TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+
+      <div class="overview-section">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
+               viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 
+                     15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+
+        <p class="overview-text">{{ abroadInfo.overview }}</p>
+
+        <div class="cta-section">
+          <h3>Start Your Study Abroad Journey Today!</h3>
+          <p>Get a free consultation with our abroad experts and explore endless opportunities.</p>
+          <button class="cta-btn">Get Free Consultation</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SERVICES TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'services'">
+      <h3 class="section-title">Our Study Abroad Services</h3>
+
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of abroadInfo.services">
+          <div class="service-icon">{{ service.icon }}</div>
+
+          <div class="service-content">
+            <h4>{{ service.title }}</h4>
+            <p>{{ service.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTRIES TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'countries'">
+      <h3 class="section-title">Popular Study Destinations</h3>
+
+      <div class="countries-grid">
+        <div class="country-card" *ngFor="let country of abroadInfo.countries">
+          <div class="country-flag">{{ country.flag }}</div>
+          <h4>{{ country.name }}</h4>
+          <p>{{ country.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'timeline'">
+      <h3 class="section-title">Study Abroad Application Timeline</h3>
+
+      <div class="timeline-container">
+        <div class="timeline-item" *ngFor="let item of abroadInfo.timeline">
+          <div class="timeline-phase">
+            <h4>{{ item.phase }}</h4>
+          </div>
+
+          <div class="timeline-tasks">
+            <div class="task-item" *ngFor="let task of item.tasks">
+              <span class="task-bullet">•</span>
+              <span>{{ task }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENEFITS TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'benefits'">
+      <h3 class="section-title">Why Choose Our Study Abroad Services?</h3>
+
+      <div class="benefits-list">
+        <div class="benefit-item" *ngFor="let benefit of abroadInfo.benefits">
+          <div class="benefit-icon">✓</div>
+          <p>{{ benefit }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

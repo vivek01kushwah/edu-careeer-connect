@@ -1,0 +1,142 @@
+<div class="colleges-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>List of Top Colleges in India Based on 2025 Ranking</h1>
+    <p class="college-count">Found {{ colleges.length }} colleges</p>
+    
+    <!-- Sort Options -->
+    <div class="sort-section">
+      <label for="sort">Sort By</label>
+      <select id="sort" [(ngModel)]="sortBy" (change)="onSortChange($event)" class="sort-dropdown">
+        <option value="popularity">Popularity</option>
+        <option value="rating">Rating</option>
+        <option value="highestFees">Highest Fees</option>
+        <option value="lowestFees">Lowest Fees</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table Header -->
+  <div class="table-header">
+    <div class="col-rank">CD Rank</div>
+    <div class="col-college">Colleges</div>
+    <div class="col-fees">Course Fees</div>
+    <div class="col-placement">Placement</div>
+    <div class="col-reviews">User Reviews</div>
+    <div class="col-ranking">Ranking</div>
+  </div>
+
+  <!-- College Cards -->
+  <div class="colleges-list">
+    <div *ngFor="let college of getPaginatedColleges()" class="college-card">
+      <!-- Rank Badge -->
+      <div class="rank-badge">#{{ college.rank }}</div>
+
+      <!-- College Main Info -->
+      <div class="college-main">
+        <div class="college-logo">
+          <!-- <img [src]="college.logo" [alt]="college.name + ' logo'" 
+               onerror="this.src='assets/logos/default-college.png'"> -->
+        </div>
+        
+        <div class="college-info">
+          <h3 class="college-name">
+            {{ college.shortName }} - {{ college.name }}
+          </h3>
+          <p class="college-location">{{ college.location }}, {{ college.state }}</p>
+          <p class="college-approvals">{{ college.approvals.join(', ') }} Approved</p>
+          <div class="college-score" *ngIf="college.cdScore">
+            <span class="score-label">CD Score:</span>
+            <span class="score-value">{{ college.cdScore }}/2000</span>
+          </div>
+          <div class="naac-grade" *ngIf="college.naacGrade">
+            <span class="grade-badge">NAAC {{ college.naacGrade }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Fees Section -->
+      <div class="fees-section">
+        <div class="fee-amount">{{ college.courseFee.amount }}</div>
+        <div class="fee-details">{{ college.courseFee.course }} - {{ college.courseFee.duration }}</div>
+        <a href="#" class="link-button">Compare Fees</a>
+      </div>
+
+      <!-- Placement Section -->
+      <div class="placement-section">
+        <div class="placement-item" *ngIf="college.placement.averagePackage !== '-'">
+          <div class="placement-value">{{ college.placement.averagePackage }}</div>
+          <div class="placement-label">Average Package</div>
+        </div>
+        <div class="placement-item" *ngIf="college.placement.highestPackage !== '-'">
+          <div class="placement-value">{{ college.placement.highestPackage }}</div>
+          <div class="placement-label">Highest Package</div>
+        </div>
+        <div class="placement-item" *ngIf="college.placement.placementRate">
+          <div class="placement-value">{{ college.placement.placementRate }}</div>
+          <div class="placement-label">Placement</div>
+        </div>
+        <a href="#" class="link-button" *ngIf="college.placement.averagePackage !== '-'">Compare Placement</a>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="reviews-section">
+        <div class="rating-container">
+          <div class="stars">
+            <span *ngFor="let filled of getStars(college.rating)" 
+                  class="star" [class.filled]="filled">★</span>
+            <span *ngIf="getHalfStar(college.rating)" class="star half">★</span>
+          </div>
+          <span class="rating-number">{{ college.rating }} / 5</span>
+        </div>
+        <p class="review-count">Based on {{ college.reviewCount }} User Reviews</p>
+        <p class="best-in">Best in {{ college.bestIn }}</p>
+      </div>
+
+      <!-- Rankings Section -->
+      <div class="rankings-section">
+        <div *ngFor="let ranking of college.rankings" class="ranking-item">
+          <div class="ranking-position">#{{ ranking.rank }}th/{{ ranking.total }}</div>
+          <div class="ranking-agency">in India {{ ranking.agency }} {{ ranking.year }}</div>
+        </div>
+        <div class="ranking-badges">
+          <span class="badge" *ngFor="let approval of college.approvals.slice(0, 3)">
+            {{ approval }}
+          </span>
+          <span class="more-badge" *ngIf="college.approvals.length > 3">
+            + {{ college.approvals.length - 3 }} More
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button class="page-btn" 
+            [disabled]="currentPage === 1" 
+            (click)="changePage(currentPage - 1)">
+      Previous
+    </button>
+    
+    <button *ngFor="let page of [].constructor(totalPages); let i = index"
+            class="page-number"
+            [class.active]="currentPage === i + 1"
+            (click)="changePage(i + 1)">
+      {{ i + 1 }}
+    </button>
+    
+    <button class="page-btn" 
+            [disabled]="currentPage === totalPages" 
+            (click)="changePage(currentPage + 1)">
+      Next
+    </button>
+  </div>
+
+  <!-- Footer CTA -->
+  <div class="footer-cta">
+    <h2>Explore More Colleges on EduCareer Connect</h2>
+    <p>Find the perfect college for your career goals</p>
+    <button class="cta-button">Browse All Colleges</button>
+  </div>
+</div>

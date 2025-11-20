@@ -1,0 +1,22 @@
+<div class="iit-container">
+  <div class="iit-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>Top IITs in India</h2>
+  </div>
+  
+  <div class="iit-body">
+    <div class="iit-list">
+      <div class="iit-card" *ngFor="let iit of topIITs">
+        <div class="iit-rank">#{{ iit.rank }}</div>
+        <div class="iit-info">
+          <h3>{{ iit.name }}</h3>
+          <p>{{ iit.location }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

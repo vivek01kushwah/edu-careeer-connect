@@ -1,0 +1,255 @@
+/* MAIN PAGE */
+.career-page {
+  min-height: 100vh;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.career-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 30px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.career-header h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateX(-3px);
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: white;
+  border-bottom: 2px solid #e0e0e0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 16px;
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s;
+  min-width: 140px;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: rgba(37,99,235,0.1);
+  color: #2563eb;
+}
+
+.tab-btn.active {
+  color: #2563eb;
+  background: rgba(37,99,235,0.08);
+  border-bottom-color: #2563eb;
+}
+
+/* BODY */
+.career-body {
+  flex: 1;
+  padding: 24px 16px;
+}
+
+/* TITLES */
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* TAB ANIMATION */
+.tab-content {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* OVERVIEW SECTION */
+.icon-wrapper {
+  font-size: 60px;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-align: center;
+}
+
+.overview-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* CTA BOX */
+.cta-section {
+  margin-top: 20px;
+  background: linear-gradient(135deg,#2563eb,#1d4ed8);
+  padding: 28px;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+}
+
+.cta-btn {
+  background: white;
+  color: #2563eb;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* SERVICES */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 20px;
+}
+
+.service-card {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: white;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.2);
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  font-size: 28px;
+}
+
+/* PROCESS TIMELINE — UPDATED TO 3 ROW GRID */
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+@media(max-width:900px) {
+  .process-timeline {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .process-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+.process-step {
+  display: flex;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  transition: 0.3s;
+}
+
+.process-step:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.15);
+}
+
+/* STEP NUMBER */
+.step-number {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg,#2563eb,#1d4ed8);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content:center;
+  align-items:center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* BENEFITS */
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-left: 4px solid #2563eb;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.benefit-icon {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg,#2563eb,#1d4ed8);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .career-header h2 {
+    font-size: 22px;
+  }
+  .tab-btn {
+    min-width: 120px;
+  }
+}

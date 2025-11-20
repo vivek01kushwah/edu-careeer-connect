@@ -1,0 +1,123 @@
+<div class="cs-container">
+  <div class="cs-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>Computer Science Engineering</h2>
+  </div>
+
+  <div class="tabs">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'overview'"
+      (click)="setActiveTab('overview')">
+      Overview
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'subjects'"
+      (click)="setActiveTab('subjects')">
+      Subjects
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'careers'"
+      (click)="setActiveTab('careers')">
+      Career Options
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'companies'"
+      (click)="setActiveTab('companies')">
+      Top Companies
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'skills'"
+      (click)="setActiveTab('skills')">
+      Skills Required
+    </button>
+  </div>
+
+  <div class="cs-body">
+    <!-- Overview Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+      <div class="overview-section">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <p class="overview-text">{{ csInfo.overview }}</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Duration</h3>
+            <p>4 Years</p>
+          </div>
+          <div class="stat-card">
+            <h3>Degree</h3>
+            <p>B.Tech / B.E.</p>
+          </div>
+          <div class="stat-card">
+            <h3>Avg. Package</h3>
+            <p>₹6-12 LPA</p>
+          </div>
+          <div class="stat-card">
+            <h3>Job Growth</h3>
+            <p>15-20% YoY</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subjects Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'subjects'">
+      <h3 class="section-title">Core Subjects</h3>
+      <div class="subjects-grid">
+        <div class="subject-card" *ngFor="let subject of csInfo.subjects">
+          <div class="subject-icon">📚</div>
+          <p>{{ subject }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Options Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'careers'">
+      <h3 class="section-title">Career Opportunities</h3>
+      <div class="career-list">
+        <div class="career-card" *ngFor="let career of csInfo.careerOptions">
+          <div class="career-header">
+            <h4>{{ career.title }}</h4>
+            <span class="salary-badge">{{ career.salary }}</span>
+          </div>
+          <p>{{ career.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Companies Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'companies'">
+      <h3 class="section-title">Top Hiring Companies</h3>
+      <div class="companies-grid">
+        <div class="company-tag" *ngFor="let company of csInfo.topCompanies">
+          {{ company }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'skills'">
+      <h3 class="section-title">Essential Skills</h3>
+      <div class="skills-list">
+        <div class="skill-item" *ngFor="let skill of csInfo.skills">
+          <div class="skill-icon">✓</div>
+          <p>{{ skill }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

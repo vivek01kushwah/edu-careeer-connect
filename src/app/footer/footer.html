@@ -1,0 +1,207 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Brand Section -->
+    <div class="footer-brand">
+      <div class="footer-logo-container">
+        <!-- SVG Logo with transparent background -->
+        <svg class="footer-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Gradient Definitions -->
+          <defs>
+            <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2b4a8f;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#2d7a5e;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#35a890;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="rocketGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#ff8c00;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+
+          <!-- Circle Background -->
+          <circle cx="100" cy="100" r="95" fill="url(#circleGradient)" />
+
+          <!-- Globe/Network -->
+          <circle cx="100" cy="75" r="35" fill="none" stroke="white" stroke-width="2.5" />
+          <ellipse cx="100" cy="75" rx="35" ry="15" fill="none" stroke="white" stroke-width="2" />
+          <ellipse cx="100" cy="75" rx="15" ry="35" fill="none" stroke="white" stroke-width="2" />
+          <line x1="100" y1="40" x2="100" y2="110" stroke="white" stroke-width="2" />
+          <line x1="65" y1="75" x2="135" y2="75" stroke="white" stroke-width="2" />
+
+          <!-- Connection Points -->
+          <circle cx="100" cy="40" r="4" fill="white" />
+          <circle cx="135" cy="60" r="4" fill="white" />
+          <circle cx="135" cy="90" r="4" fill="white" />
+          <circle cx="65" cy="60" r="4" fill="white" />
+          <circle cx="65" cy="90" r="4" fill="white" />
+
+          <!-- Rocket -->
+          <path d="M100 95 L95 110 L100 105 L105 110 Z" fill="url(#rocketGradient)" />
+          <ellipse cx="100" cy="110" rx="3" ry="5" fill="url(#rocketGradient)" opacity="0.7" />
+          <path d="M100 80 L95 100 L105 100 Z" fill="white" />
+          <circle cx="100" cy="90" r="3" fill="#2b4a8f" />
+          <path d="M95 88 L92 95 L95 93 Z" fill="#4caf50" />
+          <path d="M105 88 L108 95 L105 93 Z" fill="#4caf50" />
+
+          <!-- Book Pages -->
+          <path d="M60 130 Q100 120 140 130 L140 155 Q100 145 60 155 Z" fill="white" opacity="0.9" />
+          <path d="M60 135 Q100 125 140 135 L140 150 Q100 140 60 150 Z" fill="white" opacity="0.7" />
+          <line x1="100" y1="120" x2="100" y2="145" stroke="#2b4a8f" stroke-width="2" />
+          <line x1="75" y1="133" x2="75" y2="148" stroke="#2b4a8f" stroke-width="1" opacity="0.5" />
+          <line x1="125" y1="133" x2="125" y2="148" stroke="#2b4a8f" stroke-width="1" opacity="0.5" />
+        </svg>
+
+        <span class="footer-logo-text">EduCarrier Connect</span>
+      </div>
+
+      <p class="footer-desc">
+        Empowering students worldwide to achieve their academic dreams through personalized guidance and global
+        education opportunities.
+      </p>
+
+      <div class="footer-socials">
+        <a href="#" (click)="onSocialClick('Facebook')" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" (click)="onSocialClick('Twitter')" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" (click)="onSocialClick('LinkedIn')" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="#" (click)="onSocialClick('Instagram')" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" (click)="onSocialClick('YouTube')" aria-label="YouTube">
+          <i class="fab fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Links - Single Row with 6 Columns -->
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Services</h4>
+        <ul>
+          <li><a routerLink="/career-counselling">Career Counseling</a></li>
+          <li><a routerLink="/university-selection" >University Selection</a></li>
+          <li><a routerLink="/test-preparation" >Test Preparation</a></li>
+          <li><a routerLink="/visa-assistance" >Visa Assistance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Study Destination</h4>
+        <ul>
+          <li><a routerLink="/study-usa">Study in USA</a></li>
+          <li><a routerLink="/study-uk"  href="#">Study in UK</a></li>
+          <li><a routerLink="/study-canada" href="#">Study in Canada</a></li>
+          <li><a routerLink="/" >Study in Australia</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Popular Exams</h4>
+        <ul>
+          <li><a routerLink="/ielts-exams">IELTS</a></li>
+          <li><a routerLink="/toefl-exams">TOEFL</a></li>
+          <li><a routerLink="/gre-exams" >GRE</a></li>
+          <li><a routerLink="/gmat-exams" >GMAT</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Test Preparation</h4>
+        <ul>
+          <li><a routerLink="/sat-test" >SAT</a></li>
+          <li><a routerLink="/act-test" >ACT</a></li>
+          <li><a routerLink="/pte-test" >PTE</a></li>
+          <li><a routerLink="/d-english" >Duolingo English</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a routerLink="/blog-articles" >Blog & Articles</a></li>
+          <li><a routerLink="/success-stories" >Success Stories</a></li>
+          <li><a routerLink="/scholarships" >Scholarships</a></li>
+          <li><a routerLink="/help-center" >Help Center</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a routerLink="/about-us" >About Us</a></li>
+          <li><a routerLink="/our-team" >Our Team</a></li>
+          <li><a routerLink="/contact-us" >Contact Us</a></li>
+          <li><a routerLink="/careers" >Careers</a></li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-content">
+      <!-- Left Side - Copyright & Links -->
+      <div class="footer-bottom-left">
+        <p class="copyright">© {{ currentYear }} EduCarrier Connect. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a routerLink="/terms-conditions" >Terms & Conditions</a>
+          <span class="separator">•</span>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+
+      <!-- Right Side - App Download -->
+      <div class="footer-bottom-right">
+        <span class="download-text">Get the app</span>
+        <div class="app-buttons">
+          <a href="#" class="app-button" aria-label="Get it on Google Play">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+              alt="Get it on Google Play">
+          </a>
+          <a href="#" class="app-button" aria-label="Download on App Store">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+              alt="Download on App Store">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal Components -->
+<!-- <app-scholarships *ngIf="showScholarships" (close)="closeScholarships()"></app-scholarships>
+<app-about-us *ngIf="showAboutUs" (close)="closeAboutUs()"></app-about-us>
+<app-contact *ngIf="showContactUs" (close)="closeContactUs()"></app-contact>
+<app-careers *ngIf="showCareers" (close)="closeCareers()"></app-careers>
+<app-our-team *ngIf="showOurTeam" (close)="closeOurTeam()"></app-our-team>
+<app-university-selection *ngIf="showUniversitySelection"
+  (close)="closeUniversitySelection()"></app-university-selection> -->
+<!-- <app-career-counselling *ngIf="showCareerCounselling" (close)="closeCareerCounselling()"></app-career-counselling> -->
+<!-- Test Preparation Modal -->
+<!-- <app-test-preparation *ngIf="showTestPreparation" (close)="closeTestPreparation()"></app-test-preparation> -->
+<!-- At the end of footer.html, add this with other modals -->
+<!-- <app-help-center *ngIf="showHelpCenter" (close)="closeHelpCenter()"></app-help-center> -->
+<!-- Success Stories Modal -->
+<!-- <app-success-stories *ngIf="showSuccessStories" (close)="closeSuccessStories()"></app-success-stories> -->
+<!-- Blog Articles Modal -->
+<!-- <app-blog-articles *ngIf="showBlogArticles" (close)="closeBlogArticles()"></app-blog-articles> -->
+<!-- Visa Assistance Modal -->
+<!-- <app-visa-assistance *ngIf="showVisaAssistance" (close)="closeVisaAssistance()"></app-visa-assistance> -->
+<!-- <app-sat-test *ngIf="showSatTest" (close)="closeSatTest()"></app-sat-test> -->
+<!-- <app-act-test *ngIf="showActTest" (close)="closeActTest()"></app-act-test> -->
+<!-- <app-pte-test *ngIf="showPteTest" (close)="closePteTest()"></app-pte-test>
+<app-d-english *ngIf="showDEnglish" (close)="closeDEnglish()"></app-d-english>
+<app-ielts-exams *ngIf="showIeltsExams" (close)="closeIeltsExams()"></app-ielts-exams>
+<app-toefl-exams *ngIf="showToeflExams" (close)="closeToeflExams()"></app-toefl-exams>
+<app-gre-exams *ngIf="showGreExams" (close)="closeGreExams()"></app-gre-exams>
+<app-gmat-exams *ngIf="showGmatExams" (close)="closeGmatExams()"></app-gmat-exams> -->
+
+

@@ -1,0 +1,177 @@
+<div class="help-page">
+
+  <!-- HEADER -->
+  <div class="help-header">
+    <button class="back-btn" (click)="onClose()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <h2>Help Center</h2>
+      <p class="header-subtitle">We're here to help you succeed</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="help-container">
+
+    <!-- SEARCH BAR -->
+    <div class="search-section">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery" 
+          (input)="onSearch()"
+          placeholder="Search for help articles, guides, FAQs..." 
+          class="search-input">
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links-section">
+      <h3 class="section-title">Quick Links</h3>
+
+      <div class="quick-links-grid">
+        <div class="quick-link-card" *ngFor="let link of quickLinks" (click)="selectCategory(link.category)">
+          <div class="link-icon">{{ link.icon }}</div>
+          <h4>{{ link.title }}</h4>
+          <p>{{ link.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories-section">
+      <h3 class="section-title">Browse by Category</h3>
+
+      <div class="categories-tabs">
+        <button 
+          *ngFor="let category of categories"
+          class="category-tab"
+          [class.active]="selectedCategory === category.id"
+          (click)="selectCategory(category.id)">
+          <i [class]="category.icon"></i>
+          {{ category.name }}
+        </button>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section" *ngIf="filteredFaqs.length > 0">
+      <h3 class="section-title">
+        {{ selectedCategory ? getCategoryName(selectedCategory) : "Frequently Asked Questions" }}
+      </h3>
+
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let faq of filteredFaqs; let i = index">
+          <div class="faq-question" (click)="toggleFaq(i)">
+            <h4>{{ faq.question }}</h4>
+            <i class="fas" 
+               [class.fa-chevron-down]="expandedFaq !== i" 
+               [class.fa-chevron-up]="expandedFaq === i">
+            </i>
+          </div>
+
+          <div class="faq-answer" *ngIf="expandedFaq === i">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NO RESULTS -->
+    <div class="no-results" *ngIf="searchQuery && filteredFaqs.length === 0">
+      <i class="fas fa-search"></i>
+      <h3>No results found</h3>
+      <p>Try different keywords or select a different category.</p>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="support-section">
+      <h3 class="section-title">Still Need Help?</h3>
+      <p class="support-subtitle">Our support team is available 24/7 to assist you</p>
+
+      <div class="support-options">
+
+        <div class="support-card">
+          <div class="support-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h4>Live Chat</h4>
+          <p>Chat with us in real-time</p>
+          <button class="btn-support" (click)="startLiveChat()">
+            <i class="fas fa-comment-dots"></i> Start Chat
+          </button>
+        </div>
+
+        <div class="support-card">
+          <div class="support-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h4>Email Support</h4>
+          <p>Get responses within 24 hours</p>
+          <button class="btn-support" (click)="openEmailSupport()">
+            <i class="fas fa-paper-plane"></i> Send Email
+          </button>
+        </div>
+
+        <div class="support-card">
+          <div class="support-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h4>Phone Support</h4>
+          <p>Speak directly to a support specialist</p>
+          <button class="btn-support" (click)="callSupport()">
+            <i class="fas fa-phone-alt"></i> Call Now
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="resources-section">
+      <h3 class="section-title">Additional Resources</h3>
+
+      <div class="resources-grid">
+        <a *ngFor="let resource of resources" class="resource-link" href="#">
+          <i [class]="resource.icon"></i>
+          <div class="resource-content">
+            <h4>{{ resource.title }}</h4>
+            <p>{{ resource.description }}</p>
+          </div>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info">
+      <div class="info-item">
+        <i class="fas fa-phone"></i>
+        <div>
+          <strong>Call Us</strong>
+          <span>+1 (555) 123-4567</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <strong>Email Us</strong>
+          <span>support@educarrier.com</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <strong>Working Hours</strong>
+          <span>24/7 Support Available</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

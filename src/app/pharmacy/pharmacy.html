@@ -1,0 +1,124 @@
+<div class="pharmacy-container">
+
+  <div class="pharmacy-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h2>B.Pharm - Pharmacy Education</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'overview'"
+            (click)="setActiveTab('overview')">Overview</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'subjects'"
+            (click)="setActiveTab('subjects')">Subjects</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'careers'"
+            (click)="setActiveTab('careers')">Career Options</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'colleges'"
+            (click)="setActiveTab('colleges')">Top Colleges</button>
+
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'skills'"
+            (click)="setActiveTab('skills')">Skills Required</button>
+  </div>
+
+  <div class="pharmacy-body">
+
+    <!-- Overview -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+      <div class="overview-section">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <line x1="10" y1="10" x2="14" y2="10"></line>
+            <line x1="10" y1="14" x2="14" y2="14"></line>
+          </svg>
+        </div>
+
+        <p class="overview-text">{{ pharmacyInfo.overview }}</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Duration</h3>
+            <p>4 Years</p>
+          </div>
+          <div class="stat-card">
+            <h3>Degree</h3>
+            <p>B.Pharm</p>
+          </div>
+          <div class="stat-card">
+            <h3>Avg. Package</h3>
+            <p>₹3-8 LPA</p>
+          </div>
+          <div class="stat-card">
+            <h3>Job Growth</h3>
+            <p>8-10% YoY</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subjects -->
+    <div class="tab-content" *ngIf="activeTab === 'subjects'">
+      <h3 class="section-title">Core Subjects</h3>
+
+      <div class="subjects-grid">
+        <div class="subject-card" *ngFor="let subject of pharmacyInfo.subjects">
+          <div class="subject-icon">💊</div>
+          <p>{{ subject }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Options -->
+    <div class="tab-content" *ngIf="activeTab === 'careers'">
+      <h3 class="section-title">Career Opportunities</h3>
+
+      <div class="career-list">
+        <div class="career-card" *ngFor="let career of pharmacyInfo.careerOptions">
+          <div class="career-header">
+            <h4>{{ career.title }}</h4>
+            <span class="salary-badge">{{ career.salary }}</span>
+          </div>
+          <p>{{ career.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colleges -->
+    <div class="tab-content" *ngIf="activeTab === 'colleges'">
+      <h3 class="section-title">Top Pharmacy Colleges</h3>
+
+      <div class="colleges-list">
+        <div class="college-item" *ngFor="let college of pharmacyInfo.topColleges; let i = index">
+          <div class="college-number">{{ i + 1 }}</div>
+          <p>{{ college }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="tab-content" *ngIf="activeTab === 'skills'">
+      <h3 class="section-title">Essential Skills</h3>
+
+      <div class="skills-list">
+        <div class="skill-item" *ngFor="let skill of pharmacyInfo.skills">
+          <div class="skill-icon">✓</div>
+          <p>{{ skill }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

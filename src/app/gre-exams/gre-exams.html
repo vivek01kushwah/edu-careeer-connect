@@ -1,0 +1,262 @@
+<div class="gre-page">
+
+  <!-- PAGE HEADER -->
+  <div class="gre-header">
+    <button class="back-btn" (click)="onClose()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h2>GRE Exam Preparation</h2>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="gre-container">
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="intro-section">
+      <div class="exam-badge">
+        <span class="badge-icon">🎓</span>
+        <span class="badge-text">GRE General Test</span>
+      </div>
+      <p class="intro-text">
+        The GRE (Graduate Record Examination) is required for admissions into many graduate programs worldwide.
+        It evaluates Verbal Reasoning, Quantitative Reasoning, and Analytical Writing skills.
+      </p>
+    </section>
+
+    <!-- TEST OVERVIEW -->
+    <section class="info-section">
+      <h3 class="section-title"><span class="title-icon">ℹ️</span> Test Overview</h3>
+      <div class="info-grid">
+
+        <div class="info-card">
+          <div class="info-icon">⏱️</div>
+          <h4>Duration</h4>
+          <p>1 hour 58 minutes</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">💯</div>
+          <h4>Score Range</h4>
+          <p>260–340 (V + Q)</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📝</div>
+          <h4>Format</h4>
+          <p>Computer-based</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🔄</div>
+          <h4>Frequency</h4>
+          <p>Year-Round</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">💰</div>
+          <h4>Fee</h4>
+          <p>$220 USD</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📊</div>
+          <h4>Validity</h4>
+          <p>5 Years</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TEST STRUCTURE -->
+    <section class="structure-section">
+      <h3 class="section-title"><span class="title-icon">📋</span> Test Structure</h3>
+      <div class="structure-cards">
+
+        <div class="structure-card">
+          <div class="card-header">
+            <span class="section-number">1</span>
+            <h4>Analytical Writing</h4>
+          </div>
+          <ul class="card-details">
+            <li><strong>Duration:</strong> 30 minutes</li>
+            <li><strong>Tasks:</strong> 1 essay</li>
+            <li><strong>Score:</strong> 0–6</li>
+            <li><strong>Content:</strong> Analyze an issue</li>
+          </ul>
+        </div>
+
+        <div class="structure-card">
+          <div class="card-header">
+            <span class="section-number">2</span>
+            <h4>Verbal Reasoning</h4>
+          </div>
+          <ul class="card-details">
+            <li><strong>Questions:</strong> 27</li>
+            <li><strong>Duration:</strong> 41 minutes</li>
+            <li><strong>Score:</strong> 130–170</li>
+            <li><strong>Content:</strong> RC, TC, SE</li>
+          </ul>
+        </div>
+
+        <div class="structure-card">
+          <div class="card-header">
+            <span class="section-number">3</span>
+            <h4>Quantitative Reasoning</h4>
+          </div>
+          <ul class="card-details">
+            <li><strong>Questions:</strong> 27</li>
+            <li><strong>Duration:</strong> 47 minutes</li>
+            <li><strong>Score:</strong> 130–170</li>
+            <li><strong>Content:</strong> Arithmetic, Algebra, Geometry, Data</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="test-note">
+        <span class="note-icon">💡</span>
+        <p><strong>Note:</strong> GRE is section-level adaptive. The difficulty of later sections depends on your performance in earlier ones.</p>
+      </div>
+    </section>
+
+    <!-- SCORING GRID -->
+    <section class="scoring-section">
+      <h3 class="section-title"><span class="title-icon">🎯</span> Score Interpretation</h3>
+
+      <div class="scoring-grid">
+
+        <div class="scoring-card">
+          <h4>Verbal</h4>
+          <div class="score-breakdown">
+            <div class="score-item"><span class="score-range excellent">160–170</span> <span class="score-label">Excellent</span></div>
+            <div class="score-item"><span class="score-range good">155–159</span> <span class="score-label">Good</span></div>
+            <div class="score-item"><span class="score-range average">150–154</span> <span class="score-label">Average</span></div>
+            <div class="score-item"><span class="score-range below">130–149</span> <span class="score-label">Below Average</span></div>
+          </div>
+        </div>
+
+        <div class="scoring-card">
+          <h4>Quantitative</h4>
+          <div class="score-breakdown">
+            <div class="score-item"><span class="score-range excellent">165–170</span> <span class="score-label">Excellent</span></div>
+            <div class="score-item"><span class="score-range good">160–164</span> <span class="score-label">Good</span></div>
+            <div class="score-item"><span class="score-range average">155–159</span> <span class="score-label">Average</span></div>
+            <div class="score-item"><span class="score-range below">130–154</span> <span class="score-label">Below Average</span></div>
+          </div>
+        </div>
+
+        <div class="scoring-card">
+          <h4>Analytical Writing</h4>
+          <div class="score-breakdown">
+            <div class="score-item"><span class="score-range excellent">5.0–6.0</span> <span class="score-label">Excellent</span></div>
+            <div class="score-item"><span class="score-range good">4.0–4.5</span> <span class="score-label">Good</span></div>
+            <div class="score-item"><span class="score-range average">3.0–3.5</span> <span class="score-label">Average</span></div>
+            <div class="score-item"><span class="score-range below">0–2.5</span> <span class="score-label">Below Average</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WHAT'S TESTED -->
+    <section class="content-section">
+      <h3 class="section-title"><span class="title-icon">📚</span> What's Tested</h3>
+
+      <div class="content-tabs">
+
+        <div class="content-tab">
+          <div class="tab-header"><span class="tab-icon">📖</span><h4>Verbal Reasoning</h4></div>
+          <ul class="tab-list">
+            <li>Reading Comprehension</li>
+            <li>Text Completion</li>
+            <li>Sentence Equivalence</li>
+            <li>Argument Analysis</li>
+          </ul>
+        </div>
+
+        <div class="content-tab">
+          <div class="tab-header"><span class="tab-icon">🔢</span><h4>Quantitative</h4></div>
+          <ul class="tab-list">
+            <li>Arithmetic</li>
+            <li>Algebra</li>
+            <li>Geometry</li>
+            <li>Data Interpretation</li>
+          </ul>
+        </div>
+
+        <div class="content-tab">
+          <div class="tab-header"><span class="tab-icon">✍️</span><h4>Analytical Writing</h4></div>
+          <ul class="tab-list">
+            <li>Analyze an Issue</li>
+            <li>Essay Structure</li>
+            <li>Critical Thinking</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="tips-section">
+      <h3 class="section-title"><span class="title-icon">💡</span> Preparation Strategies</h3>
+      <div class="tips-grid">
+
+        <div class="tip-card"><div class="tip-icon">📖</div><h4>Build Vocabulary</h4><p>Learn GRE-level words daily.</p></div>
+        <div class="tip-card"><div class="tip-icon">🔢</div><h4>Math Mastery</h4><p>Practice problem-solving with speed.</p></div>
+        <div class="tip-card"><div class="tip-icon">📝</div><h4>Essay Practice</h4><p>Write timed essays weekly.</p></div>
+        <div class="tip-card"><div class="tip-icon">⏰</div><h4>Time Management</h4><p>Simulate real test pacing.</p></div>
+
+      </div>
+    </section>
+
+    <!-- STUDY TIMELINE -->
+    <section class="timeline-section">
+      <h3 class="section-title"><span class="title-icon">📅</span> Study Timeline</h3>
+
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-marker">1–2 Months</div><div class="timeline-content"><h4>Foundation</h4><p>Start with vocabulary, reading, and quant basics.</p></div></div>
+        <div class="timeline-item"><div class="timeline-marker">3–4 Weeks</div><div class="timeline-content"><h4>Practice</h4><p>Take topic-wise tests and revise mistakes.</p></div></div>
+        <div class="timeline-item"><div class="timeline-marker">1–2 Weeks</div><div class="timeline-content"><h4>Full Mocks</h4><p>Attempt 3–5 full-length mock tests.</p></div></div>
+        <div class="timeline-item"><div class="timeline-marker">1 Day</div><div class="timeline-content"><h4>Relax</h4><p>Light revision + early sleep.</p></div></div>
+      </div>
+
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="resources-section">
+      <h3 class="section-title"><span class="title-icon">📚</span> Official Resources</h3>
+
+      <div class="resources-grid">
+
+        <div class="resource-card">
+          <span class="resource-icon">📘</span>
+          <div><h4>ETS Official Guide</h4><p>Includes real GRE questions.</p></div>
+        </div>
+
+        <div class="resource-card">
+          <span class="resource-icon">💻</span>
+          <div><h4>POWERPREP</h4><p>Official full-length mock tests.</p></div>
+        </div>
+
+        <div class="resource-card">
+          <span class="resource-icon">📙</span>
+          <div><h4>Quant/Verbal Guides</h4><p>Section-wise practice books.</p></div>
+        </div>
+
+        <div class="resource-card">
+          <span class="resource-icon">✍️</span>
+          <div><h4>ScoreItNow!</h4><p>Official writing score evaluation.</p></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h3>Ready to Ace the GRE?</h3>
+      <p>Get expert guidance and targeted practice.</p>
+      <button class="cta-button">Start Your Preparation</button>
+    </section>
+
+  </div>
+</div>

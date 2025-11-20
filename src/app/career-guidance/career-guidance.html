@@ -1,0 +1,101 @@
+<div class="career-page">
+
+  <!-- HEADER -->
+  <div class="career-header">
+    <button class="back-btn" (click)="onClose()">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <h2>Career Guidance</h2>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn" 
+            [class.active]="activeTab === 'overview'"
+            (click)="setActiveTab('overview')">Overview</button>
+
+    <button class="tab-btn"
+            [class.active]="activeTab === 'services'"
+            (click)="setActiveTab('services')">Our Services</button>
+
+    <button class="tab-btn"
+            [class.active]="activeTab === 'process'"
+            (click)="setActiveTab('process')">Guidance Process</button>
+
+    <button class="tab-btn"
+            [class.active]="activeTab === 'benefits'"
+            (click)="setActiveTab('benefits')">Benefits</button>
+  </div>
+
+  <!-- PAGE BODY -->
+  <div class="career-body">
+
+    <!-- OVERVIEW -->
+    <div class="tab-content" *ngIf="activeTab === 'overview'">
+      <div class="overview-section">
+        <div class="icon-wrapper">💼</div>
+
+        <p class="overview-text">
+          Our Career Guidance program helps students and professionals identify
+          their strengths, explore career options, and make informed decisions
+          for a successful future. Get expert counseling and personalized plans
+          to achieve your dream career!
+        </p>
+
+        <div class="cta-section">
+          <h3>Get Expert Career Advice</h3>
+          <p>Schedule a one-on-one session with our certified career counselors.</p>
+          <button class="cta-btn">Book a Free Session</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="tab-content" *ngIf="activeTab === 'services'">
+      <h3 class="section-title">Our Career Services</h3>
+
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of careerInfo.services">
+          <div class="service-icon">{{ service.icon }}</div>
+          <div class="service-content">
+            <h4>{{ service.title }}</h4>
+            <p>{{ service.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESS -->
+    <div class="tab-content" *ngIf="activeTab === 'process'">
+      <h3 class="section-title">Career Guidance Process</h3>
+
+      <div class="process-timeline">
+        <div class="process-step" *ngFor="let step of careerInfo.process; let i = index">
+          <div class="step-number">{{ i + 1 }}</div>
+          <div class="step-content">
+            <h4>{{ step.title }}</h4>
+            <p>{{ step.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENEFITS -->
+    <div class="tab-content" *ngIf="activeTab === 'benefits'">
+      <h3 class="section-title">Why Choose Our Career Guidance?</h3>
+
+      <div class="benefits-list">
+        <div class="benefit-item" *ngFor="let benefit of careerInfo.benefits">
+          <div class="benefit-icon">✓</div>
+          <p>{{ benefit }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,211 @@
+<div class="careers-page">
+
+  <!-- PAGE HEADER -->
+  <div class="careers-header">
+    <button class="back-btn" (click)="onClose()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <h2>Careers at EduCareer Connect</h2>
+      <p class="header-subtitle">Join a team that’s reshaping education</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="careers-container">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Join Our Team</h1>
+        <p class="hero-subtitle">Build Your Career While Changing Students' Lives</p>
+
+        <div class="hero-description">
+          <p>
+            At EduCareer Connect, we're not just building a platform—we're creating opportunities that transform lives. 
+            Join a team of passionate innovators dedicated to making education accessible to everyone.
+          </p>
+        </div>
+
+        <div class="hero-cta">
+          <button class="cta-primary" (click)="scrollToSection('openings')">View Open Positions</button>
+          <button class="cta-secondary" (click)="scrollToSection('culture')">Our Culture</button>
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="floating-element element-1">💼</div>
+        <div class="floating-element element-2">🌟</div>
+        <div class="floating-element element-3">🚀</div>
+        <div class="floating-element element-4">💡</div>
+      </div>
+    </section>
+
+    <!-- Why Work With Us -->
+    <section class="why-section">
+      <div class="section-header">
+        <h2 class="section-title">Why EduCareer Connect?</h2>
+        <p class="section-subtitle">More than just a job—it's a mission</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card" *ngFor="let value of coreValues">
+          <div class="why-icon">{{ value.icon }}</div>
+          <h3 class="why-title">{{ value.title }}</h3>
+          <p class="why-description">{{ value.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section">
+      <div class="section-header">
+        <h2 class="section-title">Benefits & Perks</h2>
+        <p class="section-subtitle">We invest in our team's success and wellbeing</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card" *ngFor="let benefit of benefits">
+          <div class="benefit-icon">{{ benefit.icon }}</div>
+          <h3 class="benefit-title">{{ benefit.title }}</h3>
+          <p class="benefit-description">{{ benefit.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Culture -->
+    <section class="culture-section" id="culture">
+      <div class="section-header">
+        <h2 class="section-title">Our Culture</h2>
+        <p class="section-subtitle">Work hard, celebrate harder</p>
+      </div>
+
+      <div class="culture-grid">
+        <div class="culture-card" *ngFor="let culture of teamCulture">
+          <div class="culture-icon">{{ culture.icon }}</div>
+          <h3 class="culture-title">{{ culture.title }}</h3>
+          <p class="culture-description">{{ culture.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Positions -->
+    <section class="openings-section" id="openings">
+      <div class="section-header">
+        <h2 class="section-title">Open Positions</h2>
+        <p class="section-subtitle">Find your perfect role and start making an impact</p>
+      </div>
+
+      <div class="openings-grid">
+        <div class="job-card" *ngFor="let job of jobOpenings" (click)="openJobDetails(job)">
+          <div class="job-icon">{{ job.icon }}</div>
+
+          <div class="job-header">
+            <h3 class="job-title">{{ job.title }}</h3>
+            <span class="job-department">{{ job.department }}</span>
+          </div>
+
+          <p class="job-description">{{ job.description }}</p>
+
+          <div class="job-meta">
+            <span class="meta-item">
+              <svg width="16" height="16"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              {{ job.location }}
+            </span>
+
+            <span class="meta-item">
+              <svg width="16" height="16"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect></svg>
+              {{ job.type }}
+            </span>
+
+            <span class="meta-item">
+              <svg width="16" height="16"><circle cx="12" cy="12" r="10"></circle></svg>
+              {{ job.experience }}
+            </span>
+          </div>
+
+          <button class="apply-btn">View Details</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2 class="cta-title">Don't See Your Role?</h2>
+        <p class="cta-description">We're always looking for talented individuals. Send us your resume!</p>
+
+        <div class="cta-buttons">
+          <button class="btn-primary" (click)="scrollToSection('openings')">View All Positions</button>
+          <button class="btn-secondary">Send Resume</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- JOB DETAILS MODAL (kept as pop-up) -->
+<div class="job-modal-overlay" *ngIf="selectedJob" (click)="closeJobDetails()">
+  <div class="job-modal-content" (click)="$event.stopPropagation()">
+
+    <button class="job-modal-close" (click)="closeJobDetails()">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div class="job-details">
+      <div class="job-details-header">
+        <div class="job-icon-large">{{ selectedJob.icon }}</div>
+
+        <div>
+          <h2 class="job-details-title">{{ selectedJob.title }}</h2>
+          <div class="job-details-meta">
+            <span class="badge">{{ selectedJob.department }}</span>
+            <span class="badge">{{ selectedJob.location }}</span>
+            <span class="badge">{{ selectedJob.type }}</span>
+            <span class="badge">{{ selectedJob.experience }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="job-details-body">
+
+        <div class="detail-section">
+          <h3>About the Role</h3>
+          <p>{{ selectedJob.description }}</p>
+        </div>
+
+        <div class="detail-section">
+          <h3>Requirements</h3>
+          <ul class="detail-list">
+            <li *ngFor="let req of selectedJob.requirements">{{ req }}</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>Responsibilities</h3>
+          <ul class="detail-list">
+            <li *ngFor="let resp of selectedJob.responsibilities">{{ resp }}</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>What We Offer</h3>
+          <div class="offers-grid">
+            <div class="offer-item" *ngFor="let benefit of benefits.slice(0, 4)">
+              <span class="offer-icon">{{ benefit.icon }}</span>
+              <span class="offer-text">{{ benefit.title }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="job-details-footer">
+        <button class="btn-apply" (click)="applyForJob(selectedJob)">Apply Now</button>
+        <button class="btn-share">Share Job</button>
+      </div>
+
+    </div>
+  </div>
+</div>

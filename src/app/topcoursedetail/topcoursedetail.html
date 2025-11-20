@@ -1,0 +1,96 @@
+
+
+<div class="course-detail-container" *ngIf="courseDetail">
+  <!-- Header Section -->
+  <div class="header-section">
+    <button class="back-button" (click)="goBack()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to Courses
+    </button>
+    <div class="course-header">
+      <h1 class="course-title">{{ courseDetail.title }}</h1>
+      <p class="course-fullname">{{ courseDetail.fullName }}</p>
+    </div>
+  </div>
+
+  <!-- Quick Info Cards -->
+  <div class="quick-info-grid">
+    <div class="info-card">
+      <div class="info-icon">📅</div>
+      <div class="info-content">
+        <h3>Duration</h3>
+        <p>{{ courseDetail.duration }}</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📚</div>
+      <div class="info-content">
+        <h3>Eligibility</h3>
+        <p>{{ courseDetail.eligibility }}</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">💰</div>
+      <div class="info-content">
+        <h3>Average Fees</h3>
+        <p>{{ courseDetail.averageFees }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Description Section -->
+  <div class="section-card">
+    <h2 class="section-title">About This Course</h2>
+    <p class="description-text">{{ courseDetail.description }}</p>
+  </div>
+
+  <!-- Course Highlights -->
+  <div class="section-card">
+    <h2 class="section-title">Course Highlights</h2>
+    <div class="highlights-grid">
+      <div class="highlight-item" *ngFor="let highlight of courseDetail.highlights">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M20 6L9 17L4 12" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>{{ highlight }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Career Options -->
+  <div class="section-card">
+    <h2 class="section-title">Career Options</h2>
+    <div class="career-grid">
+      <div class="career-item" *ngFor="let career of courseDetail.careerOptions">
+        <div class="career-icon">💼</div>
+        <span>{{ career }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Colleges -->
+  <div class="section-card">
+    <h2 class="section-title">Top Colleges</h2>
+    <div class="colleges-list">
+      <div class="college-item" *ngFor="let college of courseDetail.topColleges; let i = index">
+        <span class="college-rank">{{ i + 1 }}</span>
+        <span class="college-name">{{ college }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="cta-section">
+    <h2>Ready to Apply?</h2>
+    <p>Start your journey towards a successful career in {{ courseDetail.title }}</p>
+    <button class="cta-button">Apply Now</button>
+  </div>
+</div>
+
+<div class="error-container" *ngIf="!courseDetail">
+  <h2>Course Not Found</h2>
+  <p>The course you're looking for doesn't exist.</p>
+  <button class="back-button" (click)="goBack()">Back to Courses</button>
+</div>
